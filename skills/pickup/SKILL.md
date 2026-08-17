@@ -24,26 +24,32 @@ metrics:
 2. **Detect schema version**: v1 files (shipwright-pm: `# Shipwright Project
    State`, no Decode Contract) → migrate in place to v2 per
    `references/migration.md`, preserving all task history, then continue.
-3. **Read state.md completely.**
-4. **Audit reality**: read the artifact tree (source files, docs, evidence
+3. **Backfill plain fields (one migration pass)**: any mission missing
+   `**Plain Goal**`, phase `**Plain**` lines, ` — plain:` on DoD/criteria,
+   or the task `Plain` column gets them written NOW, in owner vocabulary
+   (step/checkpoint/job — see the chart skill's plain-language obligation),
+   derived from the existing titles and criteria. The renderer never
+   invents English; this pass is where old missions gain their owner view.
+4. **Read state.md completely.**
+5. **Audit reality**: read the artifact tree (source files, docs, evidence
    files — whatever the goal classes produce), tests/config where software.
-5. **Reconcile each task against reality**:
+6. **Reconcile each task against reality**:
    - `done` → re-verify acceptance criteria against artifacts. Fails →
      status `blocked`, reason "Verification failed: <specific>".
    - `in-progress` → no actual changes found → reset to `todo`.
    - `todo` → work already exists → update status and notes.
    - `needs-human` → check whether the ask has been resolved out-of-band;
      resolve the Human Lane row if so.
-6. **Track unplanned work**: artifacts present but untracked → create task
+7. **Track unplanned work**: artifacts present but untracked → create task
    entries with appropriate status.
-7. **Reconcile the armory index**: every entry's `path` exists (drop or fix
+8. **Reconcile the armory index**: every entry's `path` exists (drop or fix
    dead entries); every `.shipwright/armory/skills/*/SKILL.md` on disk is
    registered; reuse counts consistent with state.md § Armory Refs.
-8. **Recompute metrics**: `node ${CLAUDE_PLUGIN_ROOT}/scripts/metrics.mjs rollup`;
+9. **Recompute metrics**: `node ${CLAUDE_PLUGIN_ROOT}/scripts/metrics.mjs rollup`;
    write the Metrics Snapshot.
-9. **Detect missing harness tooling** → create tasks.
-10. **Update state.md** with all corrections (the hook re-renders the map);
+10. **Detect missing harness tooling** → create tasks.
+11. **Update state.md** with all corrections (the hook re-renders the map);
     then belt-and-braces `node ${CLAUDE_PLUGIN_ROOT}/scripts/render-map.mjs`.
-11. **Output the pickup report**: release/phase · task counts by status ·
+12. **Output the pickup report**: release/phase · task counts by status ·
     discrepancies found and corrections made · armory fixes · blockers
     needing user input · recommended next 3 tasks · map path.

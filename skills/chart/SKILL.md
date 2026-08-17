@@ -76,8 +76,19 @@ user has not committed to executing, route out to visual-execution-planner
 5. On confirmation: update the Release Plan table, affected phase blocks,
    epics, and the Decision Log; re-render the map.
 
+## Plain-language obligation (D-M6 — chart writes it, render never invents it)
+
+The map's default view is written for a non-technical owner and renders ONLY
+plain fields. At chart time write, in owner vocabulary (step/checkpoint/job/
+crew — never phase/gate/task IDs/agent names/commands):
+- `- **Plain**:` per phase — one sentence what this step delivers;
+- ` — plain: <owner sentence>` on every exit criterion;
+- the `Plain (owner words)` column on every task row (rework rows included).
+Numbers over adjectives; calm, specific, no exclamation marks.
+
 ## Exit gate (S2)
 
 100% of current-phase tasks sized S/M with verifiable AC; DAG valid (no
-cycles, no dangling deps); every phase has its gate block; map rendered.
-Hand the baton to S3 `relay` (when driven by `run`).
+cycles, no dangling deps); every phase has its gate block; **every step,
+criterion, and job carries its plain field (missing = FAIL this gate)**;
+map rendered. Hand the baton to S3 `relay` (when driven by `run`).

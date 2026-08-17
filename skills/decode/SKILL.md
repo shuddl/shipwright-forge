@@ -64,9 +64,13 @@ class-specific logic.
    Baton `pathfinder`) and the full **Decode Contract** section per
    `${CLAUDE_PLUGIN_ROOT}/templates/decode-contract.md`. Leave later
    sections as scaffold for CHART.
-2. Every Mission DoD line MUST be falsifiable and name its verification:
-   `- [ ] D-N: <quantified criterion> — verify: <command | file | URL | evidence artifact>`.
-   "Looks good" or unmeasurable wording = rewrite until falsifiable.
+2. Every Mission DoD line MUST be falsifiable, name its verification, AND
+   carry an owner-language translation (the map's "finish line" renders ONLY
+   the plain part):
+   `- [ ] D-N: <quantified criterion> — verify: <method> — plain: <what this means to the owner, zero jargon>`.
+   Also write `- **Plain Goal**:` in Meta — one sentence the owner would use
+   to say what they are getting. "Looks good" or unmeasurable wording =
+   rewrite until falsifiable.
 3. Log the event (this is the DoD-compliance compute path):
    `node ${CLAUDE_PLUGIN_ROOT}/scripts/metrics.mjs append '{"type":"decode","dodItems":<n>}'`
    and on a fresh mission also `append '{"type":"mission-start"}'`.

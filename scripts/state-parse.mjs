@@ -34,7 +34,12 @@ export function parseState(root) {
       if (/^### /.test(l)) inDod = /^### Mission DoD/i.test(l);
       if (!inDod) continue;
       const m = l.match(/^\- \[([ xX])\]\s*(.+)$/);
-      if (m) items.push({ done: m[1] !== " ", text: m[2].trim() });
+      if (m) {
+        let text = m[2].trim(), plain = "";
+        const pm = text.match(/^(.*?)\s+—\s+plain:\s*(.+)$/);
+        if (pm) { text = pm[1].trim(); plain = pm[2].trim(); }
+        items.push({ done: m[1] !== " ", text, plain });
+      }
     }
     return { items, done: items.filter((i) => i.done).length, total: items.length };
   }
@@ -45,15 +50,16 @@ export function parseState(root) {
     let cur = null;
     for (const l of block) {
       const ph = l.match(/^### Phase:\s*(.+)$/);
-      if (ph) { cur = { name: ph[1].trim(), status: "pending", objective: "", target: "", criteria: [], harness: [], strikes: 0 }; out.push(cur); continue; }
+      if (ph) { cur = { name: ph[1].trim(), status: "pending", objective: "", plain: "", target: "", criteria: [], harness: [], strikes: 0 }; out.push(cur); continue; }
       if (!cur) continue;
       let m;
       if ((m = l.match(/^\- \*\*Objective\*\*:\s*(.+)$/))) cur.objective = m[1].trim();
+      else if ((m = l.match(/^\- \*\*Plain\*\*:\s*(.+)$/))) cur.plain = m[1].trim();
       else if ((m = l.match(/^\- \*\*Status\*\*:\s*(\S+)/))) cur.status = m[1].trim();
       else if ((m = l.match(/^\- \*\*Target\*\*:\s*(\S+)/))) cur.target = m[1].trim();
       else if ((m = l.match(/^\- \*\*Gate Strikes\*\*:\s*(\d+)/))) cur.strikes = +m[1];
-      else if ((m = l.match(/^\s+\- \[([ xX])\]\s*(.+?)(?:\s+—\s+evidence:\s*(\S+))?$/)))
-        cur.criteria.push({ done: m[1] !== " ", text: m[2].trim(), evidence: m[3] || "" });
+      else if ((m = l.match(/^\s+\- \[([ xX])\]\s*(.+?)(?:\s+—\s+evidence:\s*(\S+))?(?:\s+—\s+plain:\s*(.+))?$/)))
+        cur.criteria.push({ done: m[1] !== " ", text: m[2].trim(), evidence: m[3] || "", plain: (m[4] || "").trim() });
       else if ((m = l.match(/^\s+\- (\[(?:command|external|self-authored)\].*::.*)$/)))
         cur.harness.push(m[1].trim());
     }
@@ -68,7 +74,7 @@ export function parseState(root) {
 
   const taskList = tableRows(section("Tasks (Current Phase)"))
     .filter((c) => c.length >= 7 && /^T-\d+/.test(c[0]))
-    .map((c) => ({ id: c[0], title: c[1], status: c[2], agent: c[3], deps: c[4], size: c[5], ac: c[6] }));
+    .map((c) => ({ id: c[0], title: c[1], status: c[2], agent: c[3], deps: c[4], size: c[5], ac: c[6], plain: (c[7] || "").trim() }));
 
   const lane = tableRows(section("Human Lane"))
     .filter((c) => c.length >= 5 && c[0] && !/^-+$/.test(c[0]))
@@ -128,9 +134,17 @@ export function parseState(root) {
     try { events = JSON.parse(readFileSync(metricsPath, "utf8")).events || []; } catch { events = []; }
   }
 
+  const delivery = section("Delivery")
+    .map((l) => l.match(/^\- (.+?)\s*::\s*(\S+)\s*::\s*plain:\s*(.+)$/))
+    .filter(Boolean)
+    .filter((m) => !m[1].startsWith("$"))
+    .map((m) => ({ label: m[1].trim(), target: m[2].trim(), plain: m[3].trim() }));
+
   return {
     root,
     mission: metaValue("Mission"),
+    plainGoal: metaValue("Plain Goal"),
+    delivery,
     classes: metaValue("Goal Classes"),
     release: metaValue("Current Release"),
     phase: metaValue("Current Phase"),

@@ -52,11 +52,15 @@ at S5.
      checklist — what goes live where, in what order, with the evidence
      capture step for each (post-launch URLs and confirmations feed the
      armory and the retro).
-4. Log `node ${CLAUDE_PLUGIN_ROOT}/scripts/metrics.mjs append '{"type":"ship","release":"<name>"}'`,
+4. **Write the `## Delivery` section** of state.md — the map's completed
+   view renders it as the delivery summary. One line per output the owner
+   now possesses: `- <label> :: <path-or-url> :: plain: <one instruction,
+   what you can do with it next>`. Owner vocabulary only.
+5. Log `node ${CLAUDE_PLUGIN_ROOT}/scripts/metrics.mjs append '{"type":"ship","release":"<name>"}'`,
    render the map (it should be at or near full inversion), and output:
    `🚀 Release <name> is shipped.` If more releases remain, chart the next
    one via `chart` after retro.
-5. **Auto-run the `retro` skill** — ship is not complete until retro has
+6. **Auto-run the `retro` skill** — ship is not complete until retro has
    written the metric report.
 
 ## If ANY fail

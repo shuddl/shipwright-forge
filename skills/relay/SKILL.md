@@ -69,7 +69,10 @@ the `forge` skill in delta mode before selecting the next task, then continue.
 Mark the task `needs-human` ONLY for: credentials, payment, external
 approval, or an irreversible/high-stakes decision the Decode Contract
 flagged. Add a Human Lane row (id, ask, `waiting`, date, dated follow-up
-task) and log `append '{"type":"hold","task":"<id>"}'`. Do NOT interrupt the
+task) and log `append '{"type":"hold","task":"<id>"}'`. Write the Ask
+verb-first in owner language ("Approve the hosting spend", never task IDs
+or agent names) — the map's "Your move" card renders it verbatim. Rework
+tasks the relay creates carry the Plain column like any other job. Do NOT interrupt the
 user per item — batch the asks at the next gate boundary whenever
 dependencies allow. Relay continues on all non-dependent tasks.
 

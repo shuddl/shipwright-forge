@@ -51,7 +51,8 @@ until every check passes.
 - Phase Status → `blocked`; increment the phase's `Gate Strikes` counter for
   each criterion that repeats a previous failure.
 - For each failure, create a rework task (S, referencing the task it
-  corrects) or reopen an existing one; hand the baton back to `relay`.
+  corrects, with its Plain column filled in owner words) or reopen an
+  existing one; hand the baton back to `relay`.
 - **3-strike rule (verbatim)**: the same gate failing 3 times on the same
   criterion → escalate to the user with full diagnostic and stop automatic
   retries. If the stall is $-material, suggest a `glass-box` decision-

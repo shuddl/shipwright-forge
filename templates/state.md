@@ -2,6 +2,7 @@
 
 ## Meta
 - **Mission**: $MISSION_NAME
+- **Plain Goal**: $ONE_SENTENCE_AN_OWNER_WOULD_SAY_THEY_ARE_GETTING
 - **Goal Classes**: $CLASSES
 - **Created**: $ISO_DATE
 - **Last Updated**: $ISO_DATE
@@ -20,8 +21,8 @@ $ONE_SENTENCE_REAL_GOAL
 
 ### Mission DoD
 Falsifiable checklist. Every item names its verification method. Written BEFORE any task executes (D8). `ship` checks these line-by-line.
-- [ ] D-1: $QUANTIFIED_CRITERION — verify: $COMMAND_FILE_OR_EVIDENCE
-- [ ] D-2: $QUANTIFIED_CRITERION — verify: $COMMAND_FILE_OR_EVIDENCE
+- [ ] D-1: $QUANTIFIED_CRITERION — verify: $COMMAND_FILE_OR_EVIDENCE — plain: $WHAT_THIS_MEANS_TO_THE_OWNER
+- [ ] D-2: $QUANTIFIED_CRITERION — verify: $COMMAND_FILE_OR_EVIDENCE — plain: $WHAT_THIS_MEANS_TO_THE_OWNER
 
 ### Assumptions Ledger
 - $DOMAIN_STANDARD_ASSUMPTION
@@ -54,11 +55,12 @@ flowchart TD
 
 ### Phase: $PHASE_NAME
 - **Objective**: $WHAT_THIS_PHASE_ACHIEVES
+- **Plain**: $ONE_OWNER_SENTENCE_WHAT_THIS_STEP_DELIVERS
 - **Status**: in-progress
 - **Target**: $YYYY_MM_DD_IF_DEADLINE_BOXED
 - **Exit Criteria** (≥1 numeric; ALL must pass — 9/10 = FAIL):
-  - [ ] G-1: $NUMERIC_CRITERION — evidence: command
-  - [ ] G-2: $CRITERION — evidence: external
+  - [ ] G-1: $NUMERIC_CRITERION — evidence: command — plain: $HOW_THE_OWNER_WOULD_SAY_IT
+  - [ ] G-2: $CRITERION — evidence: external — plain: $HOW_THE_OWNER_WOULD_SAY_IT
 - **Harness**:
   - [command] $CHECK_NAME :: run $SHELL_COMMAND
   - [self-authored] $CHECK_NAME :: file $PATH
@@ -68,9 +70,9 @@ Phase status values: pending | in-progress | gate-check | passed | blocked
 Harness line format: `[evidence-tag] name :: <check> <args>` where check ∈ run | file | count | grep | url. Evidence tags: command | external | self-authored (D14).
 
 ## Tasks (Current Phase)
-| ID | Title | Status | Agent | Depends On | Size | Acceptance Criteria (what :: how to verify) |
-|----|-------|--------|-------|------------|------|---------------------------------------------|
-| T-001 | $TITLE | todo | pathfinder/forgemaster/builder/operator/sentinel | — | S | $WHAT :: $VERIFY_COMMAND_FILE_OR_URL |
+| ID | Title | Status | Agent | Depends On | Size | Acceptance Criteria (what :: how to verify) | Plain (owner words) |
+|----|-------|--------|-------|------------|------|---------------------------------------------|---------------------|
+| T-001 | $TITLE | todo | pathfinder/forgemaster/builder/operator/sentinel | — | S | $WHAT :: $VERIFY_COMMAND_FILE_OR_URL | $ONE_OWNER_SENTENCE |
 
 Status values: todo | in-progress | done | blocked | needs-human
 Size values: S (<10 min) | M (10-30 min) | L (must be split)
@@ -98,6 +100,10 @@ Logged by relay agents when work has no covering skill/armory artifact. FORGE de
 Artifacts this mission uses. Reuse column marks armory hits (used instead of regenerating).
 | Artifact ID | Name | Source | Reuse |
 |-------------|------|--------|-------|
+
+## Delivery
+Written by `ship`. Each output the owner now possesses, as a link plus what to do with it.
+- $LABEL :: $PATH_OR_URL :: plain: $ONE_INSTRUCTION_WHAT_YOU_CAN_DO_NEXT
 
 ## Decision Log
 | Date | Decision | Rationale | Reversible |
