@@ -24,6 +24,8 @@ then output a concise report:
 7. **Next up**: top 3 selectable tasks (respecting dependency order).
 8. **Metrics**: the three worst-trending numbers from the rollup
    (`worstThree`) — e.g. `first-pass gate 67% · rework 22% · armory reuse 10%`.
-9. **Map**: `.shipwright/map.html` (say if the last render failed).
+9. **Map**: `.shipwright/map.html` (say if the last render failed), then
+   open it: `bash ${CLAUDE_PLUGIN_ROOT}/scripts/open-map.sh` (debounced —
+   an already-open tab live-refreshes instead).
 
 Keep output under 40 lines. Data and decisions only; no filler.

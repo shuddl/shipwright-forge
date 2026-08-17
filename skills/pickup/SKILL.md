@@ -49,7 +49,8 @@ metrics:
    write the Metrics Snapshot.
 10. **Detect missing harness tooling** → create tasks.
 11. **Update state.md** with all corrections (the hook re-renders the map);
-    then belt-and-braces `node ${CLAUDE_PLUGIN_ROOT}/scripts/render-map.mjs`.
+    then belt-and-braces `node ${CLAUDE_PLUGIN_ROOT}/scripts/render-map.mjs`
+    and open it: `bash ${CLAUDE_PLUGIN_ROOT}/scripts/open-map.sh`.
 12. **Output the pickup report**: release/phase · task counts by status ·
     discrepancies found and corrections made · armory fixes · blockers
     needing user input · recommended next 3 tasks · map path.

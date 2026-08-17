@@ -54,6 +54,13 @@ S0 DECODE ──► S1 FORGE ──► S2 CHART ──► S3 RELAY ◄──► 
 - Every stage renders the map as its last step; the state-write hook renders
   it on every other write. A stale map is a defect — report it.
 
+## Auto-launch
+
+After S0's first map render, open it for the owner:
+`bash ${CLAUDE_PLUGIN_ROOT}/scripts/open-map.sh` — debounced by a marker
+file, so the loop's continuous re-renders never spawn duplicate tabs; the
+open tab live-refreshes itself every 20 seconds.
+
 ## Status line
 
 Between stages print one line, no more:
