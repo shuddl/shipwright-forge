@@ -149,8 +149,13 @@ function yourMove() {
     return [...out].filter((x) => openIds.has(x));
   }
   return state.needsYou.map((w) => {
-    const heldId = /^T-\d+/.test(w.id) ? w.id : (w.followup || "").match(/T-\d+/)?.[0] || "";
-    const unblocked = heldId ? dependents(heldId) : [];
+    const isLaneRow = !/^T-\d+/.test(w.id);
+    const heldId = isLaneRow ? (w.followup || "").match(/T-\d+/)?.[0] || "" : w.id;
+    // a lane ask unblocks its follow-up job itself plus everything behind it;
+    // a waiting job unblocks only what depends on it
+    const unblocked = heldId
+      ? (isLaneRow && openIds.has(heldId) ? [heldId] : []).concat(dependents(heldId))
+      : [];
     const otherOpen = [...openIds].filter((x) => x !== heldId);
     return {
       action: w.text,
