@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fleet</title>
+<style>
+  /* Same dual-polarity system as the Mission Map. Accent budget ≤3:
+     aggregate DoD %, the single most recently active mission's marker,
+     and hover underline sweeps. */
+  @font-face { font-family: 'Raleway'; src: local('Raleway Light'), local('Raleway-Light'); font-weight: 200; }
+  @font-face { font-family: 'Arimo'; src: local('Arimo'), local('Arimo Regular'); font-weight: 400; }
+  :root { --ink:#FFFFFF; --canvas:#000000; --accent:#39FF14; --dim:#9A9A9A; --hair:#2E2E2E;
+    --head:'Raleway','Helvetica Neue',-apple-system,sans-serif; --body:'Arimo',Arial,-apple-system,sans-serif; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { background:var(--canvas); color:var(--ink); font-family:var(--body); font-size:12px; }
+  body { min-height:100vh; padding:28px 32px 60px 32px; }
+
+  header { display:flex; align-items:baseline; gap:18px; margin-bottom:8px; }
+  #title { font-family:var(--head); font-weight:200; font-size:40px; letter-spacing:.04em; }
+  #sub { color:var(--dim); }
+  #agg { position:fixed; top:26px; right:15%; text-align:right; }
+  #agg-pct { font-family:var(--head); font-weight:200; font-size:34px; color:var(--accent); line-height:1; }
+  #agg-label { font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--dim); margin-top:2px; }
+
+  #needs-you { display:none; background:var(--ink); color:var(--canvas); padding:14px 18px; margin:22px 0; max-width:640px; }
+  #needs-you.show { display:block; }
+  #needs-you .ny-title { font-family:var(--head); font-weight:200; font-size:18px; letter-spacing:.08em; margin-bottom:6px; }
+  #needs-you .ny-row { line-height:1.9; }
+  #needs-you .ny-row::before { content:"◇ "; }
+
+  #missions { margin-top:34px; max-width:960px; }
+  .m { border-top:1px solid var(--hair); padding:20px 8px; cursor:pointer; display:grid;
+       grid-template-columns: 260px 1fr 130px 90px; gap:18px; align-items:baseline; text-decoration:none; color:inherit; }
+  .m h2 { font-family:var(--head); font-weight:200; font-size:28px; letter-spacing:.03em; position:relative; display:inline-block; }
+  .m h2::after { content:""; position:absolute; left:0; bottom:-3px; height:2px; width:0; background:var(--accent); transition:width 120ms ease-out; }
+  .m:hover h2::after { width:100%; }
+  .m .m-meta { color:var(--dim); font-size:11px; margin-top:4px; line-height:1.7; }
+  .m.complete { background:var(--ink); color:var(--canvas); }
+  .m.complete .m-meta { color:#444; }
+  .m:not(.complete):hover { background:var(--ink); color:var(--canvas); }
+  .m:not(.complete):hover .m-meta { color:#444; }
+  .m.complete:hover { background:var(--canvas); color:var(--ink); }
+  .m.complete:hover .m-meta { color:var(--dim); }
+  .m.stale { opacity:.55; }
+  .m.missing { opacity:.4; }
+  .m .live-dot { display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--accent);
+                 box-shadow:0 0 10px var(--accent); margin-right:10px; vertical-align:2px; }
+  /* compressed spine: one segment per phase; passed segments invert */
+  .spine { display:flex; gap:4px; align-items:center; }
+  .seg { height:10px; flex:1; border:1px solid var(--ink); background:transparent; }
+  .seg.passed { background:var(--ink); }
+  .m.complete .seg { border-color:var(--canvas); }
+  .m.complete .seg.passed { background:var(--canvas); }
+  .m:not(.complete):hover .seg { border-color:var(--canvas); }
+  .m:not(.complete):hover .seg.passed { background:var(--canvas); }
+  .m .m-dod { font-family:var(--head); font-weight:200; font-size:24px; text-align:right; }
+  .m .m-act { font-size:11px; color:var(--dim); text-align:right; }
+  #hint { position:fixed; bottom:14px; left:32px; font-size:10px; color:var(--dim); letter-spacing:.08em; }
+</style>
+</head>
+<body>
+<header><span id="title">fleet</span><span id="sub"></span></header>
+<div id="agg"><div id="agg-pct"></div><div id="agg-label">portfolio dod</div></div>
+<div id="needs-you"><div class="ny-title">needs you</div><div id="ny-rows"></div></div>
+<div id="missions"></div>
+<div id="hint">read-only rollup · click a mission to open its map · selection and prioritization stay upstream</div>
+
+<script id="fleet-data" type="application/json">__FLEET_DATA__</script>
+<script>
+(function () {
+  "use strict";
+  var data;
+  try { data = JSON.parse(document.getElementById("fleet-data").textContent); }
+  catch (e) { document.getElementById("title").textContent = "no fleet data"; return; }
+  var esc = function (s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  };
+  var shortTs = function (ts) { return String(ts || "").replace("T", " ").replace(/:\d\d(Z|[+-].*)?$/, ""); };
+
+  var live = (data.missions || []).filter(function (m) { return !m.missing; });
+  document.getElementById("sub").textContent =
+    live.length + " missions · generated " + shortTs(data.generated);
+  var agg = data.dodAggregate || { done: 0, total: 0 };
+  document.getElementById("agg-pct").textContent =
+    (agg.total ? Math.round((agg.done / agg.total) * 100) : 0) + "%";
+
+  var ny = data.needsYou || [];
+  if (ny.length) {
+    document.querySelector("#needs-you .ny-title").textContent = "needs you (" + ny.length + ")";
+    document.getElementById("ny-rows").innerHTML = ny.map(function (h) {
+      return '<div class="ny-row">' + esc(h.mission) + " · " + esc(h.id) + " · " + esc(h.text) +
+        (h.since ? " · since " + esc(h.since) : "") + "</div>";
+    }).join("");
+    document.getElementById("needs-you").classList.add("show");
+  }
+
+  // single green marker: the most recently active non-complete mission
+  var liveIdx = -1, latest = "";
+  live.forEach(function (m, i) {
+    if (m.status !== "complete" && String(m.lastActivity) > latest) { latest = String(m.lastActivity); liveIdx = i; }
+  });
+
+  var box = document.getElementById("missions");
+  (data.missions || []).forEach(function (m) {
+    var el = document.createElement("a");
+    if (m.missing) {
+      el.className = "m missing";
+      el.innerHTML = "<div><h2>" + esc(m.path.split("/").pop()) + '</h2><div class="m-meta">state.md missing · run: node render-fleet.mjs remove "' + esc(m.path) + '"</div></div><div></div><div></div><div></div>';
+      box.appendChild(el);
+      return;
+    }
+    var stale = m.status !== "complete" && m.staleDays >= 14;
+    el.className = "m " + (m.status === "complete" ? "complete" : "") + (stale ? " stale" : "");
+    el.href = m.mapPath;
+    var segs = (m.phases || []).map(function (p) {
+      return '<span class="seg ' + (p.status === "passed" ? "passed" : "") + '" title="' + esc(p.name) + " · " + esc(p.status) + (p.target ? " · target " + esc(p.target) : "") + '"></span>';
+    }).join("");
+    var overdue = (m.phases || []).some(function (p) { return p.status !== "passed" && p.target && data.today > p.target; });
+    el.innerHTML =
+      "<div>" + (live.indexOf(m) === liveIdx ? '<span class="live-dot"></span>' : "") + "<h2>" + esc(m.mission) + "</h2>" +
+        '<div class="m-meta">' + esc(m.classes) + " · " + esc(m.status) +
+          (m.status !== "complete" ? " · phase " + esc(m.phase) +
+            (m.remaining && m.remaining.total ? " · " + m.remaining.done + "/" + m.remaining.total + " tasks" : "") +
+            (m.nextUp && m.nextUp.length ? " · next " + esc(m.nextUp.join(", ")) : "") : "") +
+          (overdue ? " · <b>OVERDUE TARGET</b>" : "") +
+          (stale ? " · stale " + m.staleDays + "d, run pickup" : "") + "</div></div>" +
+      '<div class="spine">' + segs + "</div>" +
+      '<div class="m-dod">' + (m.dod.total ? Math.round((m.dod.done / m.dod.total) * 100) : 0) + "%</div>" +
+      '<div class="m-act">' + esc(shortTs(m.lastActivity)) + "</div>";
+    box.appendChild(el);
+  });
+})();
+</script>
+</body>
+</html>

@@ -70,8 +70,23 @@ class-specific logic.
 3. Log the event (this is the DoD-compliance compute path):
    `node ${CLAUDE_PLUGIN_ROOT}/scripts/metrics.mjs append '{"type":"decode","dodItems":<n>}'`
    and on a fresh mission also `append '{"type":"mission-start"}'`.
-4. Render the map (belt and braces; the state-write hook is the belt):
+4. Register the mission in the fleet (self-maintaining portfolio view):
+   `node ${CLAUDE_PLUGIN_ROOT}/scripts/render-fleet.mjs add "$(pwd)"`
+5. Render the map (belt and braces; the state-write hook is the belt):
    `node ${CLAUDE_PLUGIN_ROOT}/scripts/render-map.mjs`
+
+## `--interview` (opt-in thorough foundation)
+
+With the `--interview` flag, do NOT silently assume the high-stakes gaps.
+After running protocol steps 1–7, take every assumption you would have
+flagged `[⚠ ...]` and convert it into a question. Ask them as ONE batched
+set (maximum 7 — if more, keep the 7 most consequential and assume the
+rest): typically audience, deadline, budget/constraints, what "done" means
+to the user, hard boundaries that should trigger a HOLD, and existing
+assets to build on. Low-stakes gaps are still assumed — the interview never
+becomes a drip-feed. Record answers in the contract as facts (Answers
+ledger) and only the leftovers as assumptions. Without the flag, behavior
+is unchanged: assume, flag, print, proceed.
 
 ## Mini-DECODE (phase scope)
 

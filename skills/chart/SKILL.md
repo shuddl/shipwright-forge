@@ -46,6 +46,9 @@ user has not committed to executing, route out to visual-execution-planner
    criterion (each tagged `— evidence: command|external|self-authored`),
    harness lines in `[tag] name :: check` form, `Gate Strikes: 0`. Business
    validation/launch gates REQUIRE ≥1 command or external item (D14).
+   Deadline-boxed missions (the Decode Contract states a timeline): add
+   `- **Target**: YYYY-MM-DD` to each phase, back-planned from the deadline —
+   the map then shows targets, OVERDUE flags, and actual-vs-target deltas.
 3. **Decompose ALL work into tasks**: unique sequential `T-XXX` · one-line
    title · status `todo` · owner agent (pathfinder/forgemaster/builder/
    operator/sentinel) · `Depends On` (must be a DAG) · size **S (<10min) or

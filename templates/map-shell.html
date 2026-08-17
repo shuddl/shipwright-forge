@@ -188,10 +188,18 @@
 
   // ── Mast ──
   var shortTs = function (ts) { return String(ts || "").replace("T", " ").replace(/:\d\d(Z|[+-].*)?$/, ""); };
+  // planned-vs-actual: days early/late against the phase target date
+  var phaseDelta = function (p) {
+    if (!p.target || !p.completedAt) return "";
+    var d = Math.round((Date.parse(p.completedAt.slice(0, 10)) - Date.parse(p.target)) / 86400000);
+    if (isNaN(d) || d === 0) return "";
+    return " (" + (d > 0 ? "+" : "−") + Math.abs(d) + "d vs target)";
+  };
   document.getElementById("mission-name").textContent = data.mission || "unnamed mission";
   document.getElementById("mission-sub").textContent =
     (data.classes || "") + " · " + (data.release || "") + " · " + (data.status || "") +
-    " · last activity " + shortTs(data.lastActivity || data.updated);
+    " · last activity " + shortTs(data.lastActivity || data.updated) +
+    (data.status !== "complete" && data.staleDays >= 14 ? " · STALE " + data.staleDays + "d, run pickup" : "");
 
   if (data.status === "complete") document.body.classList.add("mission-complete");
 
@@ -262,7 +270,9 @@
       (i === currentIdx ? '<span class="baton-node" id="baton" title="baton: ' + esc(data.baton || "") + '"></span>' : "") +
       "<h2>" + esc(p.name) + "</h2>" +
       '<div class="p-meta">' + esc(p.status || "pending") +
-        (p.status === "passed" && p.completedAt ? ' <span class="p-date">· ' + esc(shortTs(p.completedAt)) + "</span>" : "") +
+        (p.status === "passed" && p.completedAt ? ' <span class="p-date">· ' + esc(shortTs(p.completedAt)) + phaseDelta(p) + "</span>" : "") +
+        (p.status !== "passed" && p.target ? ' <span class="p-date">· target ' + esc(p.target) + "</span>" +
+          (data.today > p.target ? " · <b>OVERDUE</b>" : "") : "") +
         (p.status === "pending" ? ' <span class="p-date">· ' + (p.criteria || []).length + " gate criteria</span>" : "") +
         (p.strikes ? " · strikes " + esc(p.strikes) + "/3" : "") + "</div>" +
       '<div class="gate-detail">' +

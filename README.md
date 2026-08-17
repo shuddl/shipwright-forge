@@ -57,7 +57,7 @@ S0 DECODE ──► S1 FORGE ──► S2 CHART ──► S3 RELAY ◄──► 
 
 Supporting skills (callable anytime, never part of the mandatory chain):
 `status`, `pickup`, `map` (force re-render / open), `armory`
-(search/list/stack).
+(search/list/stack), `fleet` (read-only portfolio view across missions).
 
 **Loop law:** GATE pass on non-final phase → auto mini-DECODE for the next
 phase → CHART that phase → RELAY. GATE pass on final phase of final release →
@@ -141,6 +141,30 @@ into a combined invocation template that is itself registered — reused
 stacks are the compounding payoff. Forged skills carry trigger tests and a
 `provisional` flag that flips on first successful in-mission use.
 
+## Fleet — the year-scale pane
+
+Long-horizon goals that span several products/initiatives are portfolios of
+missions, one folder each. Missions self-register at decode into
+`~/.claude/shipwright-armory/fleet.json`; `/shipwright-forge:fleet` renders
+`~/.claude/shipwright-armory/fleet.html`: one row per mission with a
+compressed phase spine (passed segments inverted), DoD %, current phase and
+task counts, next selectable tasks, and last activity. Complete missions
+render fully inverted; missions idle ≥14 days dim with a "run pickup" note;
+overdue phase targets flag; the top panel unions every mission's waiting
+"needs you" asks; one green dot marks the most recently active mission.
+Clicking a row opens that mission's own map. Fleet is **read-only by
+contract**: it reports, and selection/prioritization decisions stay upstream
+(see boundary contracts). `fleet add|remove|list <dir>` manages the registry;
+vanished missions are flagged, never silently dropped.
+
+Deadline-boxed missions get a calendar layer: chart writes
+`- **Target**: YYYY-MM-DD` per phase, and both maps show targets, OVERDUE
+flags, and actual-vs-target day deltas on passed phases. A SessionStart
+nudge tells you to run `pickup` first when a mission has sat idle ≥3 days.
+For a thorough foundation on long missions, `run --interview` batches the
+high-stakes questions once before the Decode Contract is written; the
+default remains assume-and-flag.
+
 ## Goal classes — the extension rule
 
 Class packs live in `templates/goal-classes/`: **software** (the original
@@ -194,7 +218,9 @@ gate is removed — replan is first-party.
 - **Parallel relay lanes** — only for tasks with provably disjoint file
   footprints; requires a state-write merge rule. The serial baton stays
   until that rule exists.
-- **`fleet`** — read-only cross-mission rollup (thin status view only;
-  selection and prioritization stay upstream per the boundary contracts).
-- **Calendar drift metric** — planned-vs-actual burn line on the map for
-  deadline-boxed missions.
+- **Calendar burn line** — a drawn planned-vs-actual burn chart. (The
+  underlying calendar layer shipped in 2.2: per-phase targets, OVERDUE
+  flags, and day deltas; only the chart visualization remains deferred.)
+
+Shipped since the original deferral: `fleet` (v2.2) — built read-only
+exactly as scoped above.

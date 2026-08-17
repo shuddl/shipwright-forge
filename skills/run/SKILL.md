@@ -1,7 +1,7 @@
 ---
 name: run
 description: The one-command autonomous loop. Takes any goal — software product, business initiative, content campaign, operational project, research effort — and executes DECODE → FORGE → CHART → RELAY → GATE → SHIP end-to-end with zero human input except declared HOLD points. This routing table is law.
-argument-hint: "\"<goal>\" [--contract <file>]"
+argument-hint: "\"<goal>\" [--contract <file>] [--interview]"
 metrics:
   - name: one-command autonomy
     target: full loop completes with human input only at HOLD points
@@ -26,7 +26,10 @@ S0 DECODE ──► S1 FORGE ──► S2 CHART ──► S3 RELAY ◄──► 
 ## Execution
 
 1. **S0** — invoke the `decode` skill with the goal text (pass `--contract`
-   through if given). Exit gate: falsifiable DoD written, class(es) assigned.
+   and `--interview` through if given; `--interview` batches the high-stakes
+   questions once before the contract is written — recommended for missions
+   expected to live months). Exit gate: falsifiable DoD written, class(es)
+   assigned, mission registered in the fleet.
 2. **S1** — invoke the `forge` skill. Exit gate: every HIGH/CRITICAL/
    INFEASIBLE capability has a forged skill or an armory ref.
 3. **S2** — invoke the `chart` skill. Exit gate: 100% tasks S/M with

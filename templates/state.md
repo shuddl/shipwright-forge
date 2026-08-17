@@ -55,6 +55,7 @@ flowchart TD
 ### Phase: $PHASE_NAME
 - **Objective**: $WHAT_THIS_PHASE_ACHIEVES
 - **Status**: in-progress
+- **Target**: $YYYY_MM_DD_IF_DEADLINE_BOXED
 - **Exit Criteria** (≥1 numeric; ALL must pass — 9/10 = FAIL):
   - [ ] G-1: $NUMERIC_CRITERION — evidence: command
   - [ ] G-2: $CRITERION — evidence: external

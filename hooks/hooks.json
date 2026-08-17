@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "if [ -f .shipwright/state.md ]; then echo '⚓ shipwright-forge mission detected:'; grep -m1 -E '\\*\\*Mission\\*\\*' .shipwright/state.md; grep -m1 -E '\\*\\*Current (Release|Phase|Status)\\*\\*' .shipwright/state.md; grep -E '\\*\\*Current Phase\\*\\*|\\*\\*Status\\*\\*' .shipwright/state.md | head -2; echo 'Map: .shipwright/map.html'; echo '/shipwright-forge:status | :relay | :pickup'; fi"
+            "command": "${CLAUDE_PLUGIN_ROOT}/scripts/session-banner.sh"
           }
         ]
       }
