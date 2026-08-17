@@ -29,14 +29,14 @@ fi
 # Idle detection: stopping while todo work remains in an active phase is a
 # potential D7 violation — log it as a relay-stop event so the metrics ledger
 # (Relay idle events) is computed from logged facts, not vibes.
-TODOS=$(grep -c "| todo |" .shipwright/state.md 2>/dev/null || true)
-TODOS=${TODOS:-0}
+OPEN_TASKS=$(grep -c "| todo |" .shipwright/state.md 2>/dev/null || true)
+OPEN_TASKS=${OPEN_TASKS:-0}
 PHASE_ACTIVE=$(grep -cE '^\- \*\*Status\*\*: in-progress' .shipwright/state.md 2>/dev/null || true)
 PHASE_ACTIVE=${PHASE_ACTIVE:-0}
 
-if [ "$TODOS" -gt 0 ] && [ "$PHASE_ACTIVE" -gt 0 ]; then
-  node "${CLAUDE_PLUGIN_ROOT}/scripts/metrics.mjs" append "{\"type\":\"relay-stop\",\"reason\":\"stopped-with-todos\",\"todos\":$TODOS}" >/dev/null 2>&1
-  echo "⚠️  shipwright-forge: stopped with $TODOS todo task(s) remaining — logged as a potential relay idle event. If this halt was not GATE/HOLD/3-STRIKE/DEADLOCK, resume with /shipwright-forge:relay."
+if [ "$OPEN_TASKS" -gt 0 ] && [ "$PHASE_ACTIVE" -gt 0 ]; then
+  node "${CLAUDE_PLUGIN_ROOT}/scripts/metrics.mjs" append "{\"type\":\"relay-stop\",\"reason\":\"stopped-with-todos\",\"todos\":$OPEN_TASKS}" >/dev/null 2>&1
+  echo "⚠️  shipwright-forge: stopped with $OPEN_TASKS todo task(s) remaining — logged as a potential relay idle event. If this halt was not GATE/HOLD/3-STRIKE/DEADLOCK, resume with /shipwright-forge:relay."
 fi
 
 exit 0
