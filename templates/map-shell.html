@@ -71,7 +71,36 @@
 
   /* ── Right field: current-phase tasks, dominated by negative space ── */
   #field { padding: 40px 48px 40px 40px; }
-  #field .field-title { font-family: var(--head); font-weight: 200; font-size: 16px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); margin-bottom: 28px; }
+  #field .field-title { font-family: var(--head); font-weight: 200; font-size: 16px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); }
+  #field-sub { font-size: 12px; color: var(--dim); margin: 6px 0 24px 0; line-height: 1.7; }
+  #field-sub .next-ids { color: var(--ink); }
+  body.mission-complete #field-sub .next-ids { color: var(--canvas); }
+
+  /* ── NEEDS YOU: waiting asks, rendered as an inverted block (the map's
+        loudest non-accent state — this is the user's entire job) ── */
+  #needs-you { display: none; background: var(--ink); color: var(--canvas); padding: 14px 18px; margin-bottom: 26px; max-width: 520px; }
+  #needs-you.show { display: block; }
+  #needs-you .ny-title { font-family: var(--head); font-weight: 200; font-size: 18px; letter-spacing: 0.08em; margin-bottom: 6px; }
+  #needs-you .ny-row { font-size: 12px; line-height: 1.9; }
+  #needs-you .ny-row::before { content: "◇ "; }
+  body.mission-complete #needs-you { background: var(--canvas); color: var(--ink); }
+
+  .task .t-id .next-mark { color: var(--dim); }
+  .p-date { color: var(--dim); }
+
+  /* ── DoD checklist popover (click the DoD %) ── */
+  #dod-list { display: none; position: fixed; top: 74px; right: 15%; max-width: 420px; background: var(--ink); color: var(--canvas); padding: 14px 18px; font-size: 12px; line-height: 1.9; text-align: left; z-index: 8; box-shadow: 0 0 0 1px var(--hair); }
+  #dod-list.show { display: block; }
+  #dod-list .dl-done::before { content: "■ "; }
+  #dod-list .dl-open::before { content: "□ "; }
+  #dod-pct { cursor: pointer; }
+  body.mission-complete #dod-list { background: var(--canvas); color: var(--ink); }
+
+  /* ── Archive scrubber: the mission's inversion history ── */
+  #archives { position: fixed; bottom: 14px; right: 60px; font-size: 10px; color: var(--dim); letter-spacing: 0.06em; }
+  #archives a { color: var(--dim); text-decoration: none; border-bottom: 1px solid var(--hair); margin-left: 10px; }
+  #archives a:hover { color: var(--ink); border-bottom-color: var(--accent); }
+  body.mission-complete #archives a:hover { color: var(--canvas); }
   .task { border-bottom: 1px solid var(--hair); padding: 12px 8px; cursor: pointer; display: grid; grid-template-columns: 64px 1fr 90px 40px; gap: 12px; align-items: baseline; }
   .task .t-id { font-size: 12px; color: var(--dim); }
   .task .t-title { font-size: 14px; }
@@ -125,7 +154,9 @@
   </header>
   <nav id="spine" aria-label="Phase spine"></nav>
   <main id="field">
+    <div id="needs-you"><div class="ny-title">needs you</div><div id="ny-rows"></div></div>
     <div class="field-title"></div>
+    <div id="field-sub"></div>
     <div id="tasks"></div>
   </main>
   <aside id="human-lane" aria-label="Human lane"><span class="hl-title">human lane</span></aside>
@@ -137,7 +168,9 @@
   <div id="worst"></div>
 </div>
 <div id="relay-pop" role="dialog" aria-label="Relay log"><div class="rp-title">relay — last 5</div><div id="relay-lines"></div></div>
-<div id="hint">j/k walk phases · click phase = gate · click task = criteria · click baton = relay</div>
+<div id="dod-list" role="dialog" aria-label="Mission DoD checklist"></div>
+<div id="archives"></div>
+<div id="hint">j/k walk phases · click phase = gate · click task = criteria · click baton = relay · click DoD % = checklist</div>
 
 <script id="mission-data" type="application/json">__MISSION_DATA__</script>
 <script>
@@ -154,9 +187,11 @@
   };
 
   // ── Mast ──
+  var shortTs = function (ts) { return String(ts || "").replace("T", " ").replace(/:\d\d(Z|[+-].*)?$/, ""); };
   document.getElementById("mission-name").textContent = data.mission || "unnamed mission";
   document.getElementById("mission-sub").textContent =
-    (data.classes || "") + " · " + (data.release || "") + " · " + (data.status || "") + " · updated " + (data.updated || "");
+    (data.classes || "") + " · " + (data.release || "") + " · " + (data.status || "") +
+    " · last activity " + shortTs(data.lastActivity || data.updated);
 
   if (data.status === "complete") document.body.classList.add("mission-complete");
 
@@ -178,6 +213,36 @@
   var worst = (data.metrics && data.metrics.worst) || [];
   document.getElementById("worst").innerHTML = worst.map(esc).join("<br>");
 
+  // DoD % → line-by-line checklist popover
+  var dodList = document.getElementById("dod-list");
+  dodList.innerHTML = (dod.items || []).map(function (i) {
+    return '<div class="' + (i.done ? "dl-done" : "dl-open") + '">' + esc(i.text) + "</div>";
+  }).join("") || "no DoD items parsed";
+  document.getElementById("dod-pct").addEventListener("click", function (ev) {
+    ev.stopPropagation();
+    dodList.classList.toggle("show");
+  });
+
+  // NEEDS YOU — everything currently waiting on the user
+  var ny = data.needsYou || [];
+  if (ny.length) {
+    document.querySelector("#needs-you .ny-title").textContent = "needs you (" + ny.length + ")";
+    document.getElementById("ny-rows").innerHTML = ny.map(function (h) {
+      return '<div class="ny-row">' + esc(h.id) + " · " + esc(h.text) +
+        (h.since ? " · since " + esc(h.since) : "") +
+        (h.followup ? " · follow-up " + esc(h.followup) : "") + "</div>";
+    }).join("");
+    document.getElementById("needs-you").classList.add("show");
+  }
+
+  // Archive scrubber — the mission's inversion history
+  var arch = data.archives || [];
+  if (arch.length) {
+    document.getElementById("archives").innerHTML = "history:" + arch.map(function (a) {
+      return '<a href="' + esc(a.file) + '">' + esc(a.label) + "</a>";
+    }).join("");
+  }
+
   // ── Phase spine ──
   var spine = document.getElementById("spine");
   var phases = data.phases || [];
@@ -197,6 +262,8 @@
       (i === currentIdx ? '<span class="baton-node" id="baton" title="baton: ' + esc(data.baton || "") + '"></span>' : "") +
       "<h2>" + esc(p.name) + "</h2>" +
       '<div class="p-meta">' + esc(p.status || "pending") +
+        (p.status === "passed" && p.completedAt ? ' <span class="p-date">· ' + esc(shortTs(p.completedAt)) + "</span>" : "") +
+        (p.status === "pending" ? ' <span class="p-date">· ' + (p.criteria || []).length + " gate criteria</span>" : "") +
         (p.strikes ? " · strikes " + esc(p.strikes) + "/3" : "") + "</div>" +
       '<div class="gate-detail">' +
         '<div><strong>objective</strong> — ' + esc(p.objective || "") + "</div>" +
@@ -219,12 +286,20 @@
 
   // ── Task field ──
   document.querySelector("#field .field-title").textContent = "phase — " + (data.phase || "");
+  var rem = data.remaining || {};
+  var next = data.nextUp || [];
+  var subParts = [];
+  if (rem.total) subParts.push(rem.done + "/" + rem.total + " done" + (rem.open ? " · est ≤ " + rem.estMinutes + " min remaining" : ""));
+  if (next.length) subParts.push('next up: <span class="next-ids">' + next.map(esc).join(", ") + "</span>");
+  document.getElementById("field-sub").innerHTML = subParts.join(" · ") ||
+    (data.status === "complete" ? "mission complete" : "");
   var taskBox = document.getElementById("tasks");
   (data.tasks || []).forEach(function (t) {
     var el = document.createElement("div");
     el.className = "task " + (t.status || "todo");
+    var mark = next.indexOf(t.id) !== -1 ? '<span class="next-mark">▸ </span>' : "";
     el.innerHTML =
-      '<span class="t-id">' + esc(t.id) + "</span>" +
+      '<span class="t-id">' + mark + esc(t.id) + "</span>" +
       '<span class="t-title">' + esc(t.title) + "</span>" +
       '<span class="t-agent">' + esc(t.agent || "") + "</span>" +
       '<span class="t-size">' + esc(t.size || "") + "</span>" +
@@ -259,6 +334,7 @@
   }
   document.addEventListener("click", function (ev) {
     if (!pop.contains(ev.target) && ev.target.id !== "baton") pop.classList.remove("show");
+    if (!dodList.contains(ev.target) && ev.target.id !== "dod-pct") dodList.classList.remove("show");
   });
 
   // ── Keyboard: j/k walks phases ──

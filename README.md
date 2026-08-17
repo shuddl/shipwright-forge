@@ -92,7 +92,19 @@ reads as light overtaking the canvas, and at 100% the map has inverted
 itself. Left 28% phase spine with gates as cut-lines; right 72% task field;
 top-right metric cluster; right-edge Human Lane of hollow markers that fill
 on resolution. Click a phase for gate criteria, a task for its acceptance
-evidence, the baton for the last 5 relay entries; `j`/`k` walk phases.
+evidence, the baton for the last 5 relay entries, the DoD % for the
+line-by-line mission checklist; `j`/`k` walk phases.
+
+The map also answers *when, what's left, and what it needs from you*:
+passed phases carry their completion timestamp on the spine and the mast
+shows last activity; the task field header counts done/total with a
+worst-case minutes-remaining estimate (S ≤ 10, M ≤ 30) and names the next
+selectable tasks per the DAG (`▸` marks their rows); a **needs you** panel
+(inverted block) appears only when Human Lane asks or `needs-human` tasks
+are waiting, listing each with its date and follow-up task; and a
+bottom-right **history** strip links every archived per-gate snapshot, so
+the mission's inversion can be scrubbed end to end. All of it derives from
+state.md and metrics.json at render time; nothing is separately maintained.
 
 A PostToolUse hook re-renders the map on **every** write to
 `.shipwright/state.md`, and every stage skill renders it again as its last
