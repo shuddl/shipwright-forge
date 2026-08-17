@@ -1,0 +1,29 @@
+# shipwright-forge Armory index — seed copy.
+# Installed to ~/.claude/shipwright-armory/index.yaml on first forge/chart run
+# if the global index does not exist. The armory never starts empty (D18).
+# Entry schema: id, name, path, capability_tags, goal_classes, risk_level,
+# metrics, composes_with, reuse_count, provenance, provisional, trigger_tests.
+artifacts:
+  - id: "0001"
+    name: forge-design-tokens
+    path: artifacts/0001-forge-design-tokens.md
+    capability_tags: [design-tokens, visual-identity, inverse-aesthetic, dark-ui, typography]
+    goal_classes: [software, content]
+    risk_level: LOW
+    metrics:
+      - name: aesthetic adherence in consuming artifacts
+        target: 0 hardcoded off-palette colors in outputs that declare this artifact
+        verify: "grep -E '#[0-9a-fA-F]{3,8}' <output files> matches only #000000, #FFFFFF, #39FF14 and their grayscale ramps"
+    composes_with: [software, content]
+    reuse_count: 0
+    provisional: false
+    provenance:
+      mission: shipwright-forge-build
+      date: 2026-08-17
+    trigger_tests:
+      - prompt: "give this dashboard a stark look that reads progress as light"
+        fired: yes
+      - prompt: "what palette and type should the mission report use"
+        fired: yes
+      - prompt: "style the newsletter landing page to match our system visuals"
+        fired: yes
