@@ -1,0 +1,19 @@
+{
+  "name": "shipwright-pm",
+  "description": "Phase-gated project manager for Claude Code. Enforces strict task decomposition, design-system-first development, self-healing workflows, multi-agent orchestration, and release planning. Nothing ships incomplete.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Shipwright"
+  },
+  "keywords": [
+    "project-management",
+    "phase-gate",
+    "mvp",
+    "design-system",
+    "release-planning",
+    "self-healing"
+  ],
+  "skills": "./skills/",
+  "agents": "./agents/",
+  "hooks": "./hooks/hooks.json"
+}

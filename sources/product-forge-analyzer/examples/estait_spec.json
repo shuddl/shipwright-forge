@@ -1,0 +1,339 @@
+{
+  "name": "Estait — Voice-First Real Estate AI",
+  "description": "AI-powered voice assistant for real estate that handles property search, tour scheduling, offer negotiation, and market analysis via phone calls and web interface.",
+  "target_launch": "2026-04-01",
+  "team_size": 1,
+  "budget_constraints": "bootstrapped",
+  "tech_stack": {
+    "frontend": ["Next.js", "React", "Tailwind CSS"],
+    "backend": ["Cloudflare Workers", "Hono"],
+    "infrastructure": ["Cloudflare", "D1", "R2", "KV"],
+    "ai_ml": ["Claude API", "OpenAI Whisper", "ElevenLabs"],
+    "databases": ["D1 (SQLite)", "KV"]
+  },
+  "skills": [
+    {
+      "name": "Voice Pipeline - Speech-to-Text",
+      "dimension": "AI/ML",
+      "description": "Real-time transcription of caller speech using Whisper or Deepgram with <500ms latency requirement",
+      "complexity": 7,
+      "feasibility": "CONDITIONAL",
+      "risk_scores": {
+        "technical_complexity": 4,
+        "integration_risk": 3,
+        "data_risk": 2,
+        "security_risk": 2,
+        "vendor_risk": 4,
+        "scale_risk": 3,
+        "timeline_risk": 3,
+        "knowledge_risk": 3
+      },
+      "dependencies": ["Telephony Integration"],
+      "estimated_effort": "2 weeks",
+      "tooling": ["Deepgram", "OpenAI Whisper API", "WebSocket"],
+      "notes": "Latency is the critical constraint. Streaming STT is required — batch won't work for real-time conversation. Deepgram streaming API is the fastest option. Whisper is higher quality but higher latency.",
+      "mitigation": "1. Start with Deepgram streaming for latency, fall back to Whisper for accuracy on retries. 2. Implement VAD (Voice Activity Detection) to reduce unnecessary processing. 3. Pre-warm connections to reduce cold start latency.",
+      "alternatives": [
+        {"name": "Deepgram Streaming", "pros": "Lowest latency (~200ms), good accuracy", "cons": "Vendor lock-in, cost at scale", "when": "Real-time conversation is critical"},
+        {"name": "Whisper API", "pros": "Best accuracy, OpenAI ecosystem", "cons": "Higher latency (~1-2s)", "when": "Accuracy matters more than speed"},
+        {"name": "AssemblyAI", "pros": "Good balance, real-time support", "cons": "Less proven at scale", "when": "Want middle ground"}
+      ],
+      "failure_modes": [
+        {"failure": "Latency spike >2s", "detection": "P95 latency monitoring", "impact": "Conversation feels broken", "recovery": "Switch to backup STT provider"},
+        {"failure": "Transcription errors on accents", "detection": "User correction rate tracking", "impact": "Wrong property searches", "recovery": "Implement confirmation loop"}
+      ],
+      "validation_criteria": [
+        "P95 latency < 500ms for streaming transcription",
+        "Word Error Rate < 15% on real estate terminology",
+        "Handles simultaneous speakers (barge-in detection)",
+        "Graceful degradation when provider is down"
+      ]
+    },
+    {
+      "name": "Telephony Integration",
+      "dimension": "Integrations",
+      "description": "Inbound/outbound call handling via Telnyx or Twilio with SIP/WebRTC support",
+      "complexity": 6,
+      "feasibility": "FEASIBLE",
+      "risk_scores": {
+        "technical_complexity": 3,
+        "integration_risk": 3,
+        "data_risk": 1,
+        "security_risk": 2,
+        "vendor_risk": 3,
+        "scale_risk": 2,
+        "timeline_risk": 2,
+        "knowledge_risk": 3
+      },
+      "dependencies": [],
+      "estimated_effort": "1 week",
+      "tooling": ["Telnyx", "Twilio", "WebSocket"],
+      "notes": "Standard telephony integration. Telnyx preferred for cost. Twilio as fallback.",
+      "validation_criteria": [
+        "Inbound calls connect within 2 rings",
+        "Audio quality is clear on both ends",
+        "Call recording works and stores to R2",
+        "Handles call transfer to human agent"
+      ]
+    },
+    {
+      "name": "Voice Pipeline - Text-to-Speech",
+      "dimension": "AI/ML",
+      "description": "Natural-sounding voice synthesis for AI responses with <300ms first-byte latency",
+      "complexity": 6,
+      "feasibility": "CONDITIONAL",
+      "risk_scores": {
+        "technical_complexity": 3,
+        "integration_risk": 3,
+        "data_risk": 1,
+        "security_risk": 1,
+        "vendor_risk": 4,
+        "scale_risk": 3,
+        "timeline_risk": 2,
+        "knowledge_risk": 2
+      },
+      "dependencies": ["Telephony Integration", "Conversation Engine"],
+      "estimated_effort": "1 week",
+      "tooling": ["ElevenLabs", "OpenAI TTS", "Cartesia"],
+      "notes": "ElevenLabs streaming is current best-in-class. Cartesia is emerging competitor with lower latency. Need to stream TTS output to telephony as chunks arrive.",
+      "alternatives": [
+        {"name": "ElevenLabs", "pros": "Best voice quality, many voices", "cons": "Expensive at scale, vendor risk", "when": "Quality is paramount"},
+        {"name": "Cartesia Sonic", "pros": "Ultra-low latency, competitive quality", "cons": "Newer, less proven", "when": "Latency is #1 priority"},
+        {"name": "OpenAI TTS", "pros": "Simple API, decent quality", "cons": "Less natural than ElevenLabs", "when": "Want ecosystem consistency"}
+      ],
+      "validation_criteria": [
+        "First byte latency < 300ms",
+        "Voice sounds natural (>4/5 user rating)",
+        "Handles interruption/barge-in gracefully",
+        "Cost per minute < $0.05"
+      ]
+    },
+    {
+      "name": "Conversation Engine",
+      "dimension": "AI/ML",
+      "description": "LLM-powered conversation manager that maintains context, handles multi-turn real estate queries, and drives towards outcomes (schedule tour, make offer, etc.)",
+      "complexity": 9,
+      "feasibility": "CONDITIONAL",
+      "risk_scores": {
+        "technical_complexity": 5,
+        "integration_risk": 4,
+        "data_risk": 3,
+        "security_risk": 3,
+        "vendor_risk": 3,
+        "scale_risk": 3,
+        "timeline_risk": 4,
+        "knowledge_risk": 4
+      },
+      "dependencies": ["Voice Pipeline - Speech-to-Text", "Property Search Engine", "User Profile System"],
+      "estimated_effort": "4 weeks",
+      "tooling": ["Claude API", "Prompt Engineering", "State Machine"],
+      "notes": "This is the brain of the product. Must handle: property discovery, qualification questions, scheduling, objection handling, offer guidance. Needs robust state management and context window optimization.",
+      "mitigation": "1. Start with narrow use cases (property search only) and expand. 2. Use structured output from Claude to drive state transitions. 3. Implement human handoff for edge cases. 4. Build comprehensive eval suite for conversation quality.",
+      "failure_modes": [
+        {"failure": "Hallucinated property details", "detection": "Cross-reference with MLS data", "impact": "Legal liability, trust loss", "recovery": "Always ground responses in verified data"},
+        {"failure": "Conversation loops", "detection": "Turn count monitoring", "impact": "User frustration", "recovery": "Detect loops and offer human transfer"},
+        {"failure": "Context window overflow", "detection": "Token count tracking", "impact": "Lost conversation context", "recovery": "Implement sliding window summarization"}
+      ],
+      "validation_criteria": [
+        "Successfully completes property search in <5 turns 80% of the time",
+        "Zero hallucinated property details (grounded in real data)",
+        "Handles 'I want to schedule a tour' within 2 turns",
+        "Graceful handoff to human when confidence < threshold",
+        "Conversation feels natural (>4/5 user rating)"
+      ]
+    },
+    {
+      "name": "Automated Offer Negotiation",
+      "dimension": "Business Logic",
+      "description": "AI-guided offer preparation and negotiation strategy for real estate transactions",
+      "complexity": 10,
+      "feasibility": "INFEASIBLE",
+      "risk_scores": {
+        "technical_complexity": 5,
+        "integration_risk": 4,
+        "data_risk": 5,
+        "security_risk": 5,
+        "vendor_risk": 2,
+        "scale_risk": 2,
+        "timeline_risk": 5,
+        "knowledge_risk": 5
+      },
+      "dependencies": ["Conversation Engine", "Property Search Engine", "Legal Compliance Framework"],
+      "estimated_effort": "8+ weeks",
+      "tooling": ["Claude API", "Legal review pipeline"],
+      "notes": "INFEASIBLE as fully automated. Real estate offer negotiation involves legal obligations, fiduciary duties, and state-specific regulations that AI cannot autonomously handle. PIVOT: Build as AI-assisted (suggestions + drafts) with mandatory human-in-the-loop for all binding actions.",
+      "mitigation": "1. NEVER allow AI to submit binding offers without human approval. 2. Partner with licensed real estate attorneys for compliance review. 3. Build as 'copilot' not 'autopilot' — AI drafts, human approves. 4. State-by-state legal review before any market launch.",
+      "alternatives": [
+        {"name": "AI Copilot Mode", "pros": "Legal, valuable, shippable", "cons": "Not fully automated", "when": "Default approach — always use this"},
+        {"name": "Template-Based Offers", "pros": "Standardized, lower risk", "cons": "Less flexible", "when": "Initial launch to reduce complexity"},
+        {"name": "Agent Referral", "pros": "No legal risk", "cons": "Loses value prop", "when": "If legal landscape is too complex"}
+      ],
+      "failure_modes": [
+        {"failure": "AI submits unauthorized offer", "detection": "All offer actions require human confirmation gate", "impact": "Legal liability, potential lawsuit", "recovery": "Immediate retraction, legal counsel engagement"},
+        {"failure": "Non-compliant offer terms", "detection": "Compliance rule engine check", "impact": "Regulatory action", "recovery": "Mandatory legal review gate before any offer"}
+      ],
+      "validation_criteria": [
+        "No offer submitted without human approval (HARD REQUIREMENT)",
+        "Offer suggestions comply with state-specific regulations",
+        "Market analysis backing is accurate vs. comparable sales",
+        "User understands AI is assisting, not acting as their agent"
+      ]
+    },
+    {
+      "name": "Property Search Engine",
+      "dimension": "Backend/API",
+      "description": "Natural language property search that converts voice queries to structured MLS/listing searches",
+      "complexity": 7,
+      "feasibility": "FEASIBLE",
+      "risk_scores": {
+        "technical_complexity": 3,
+        "integration_risk": 4,
+        "data_risk": 3,
+        "security_risk": 2,
+        "vendor_risk": 4,
+        "scale_risk": 2,
+        "timeline_risk": 2,
+        "knowledge_risk": 2
+      },
+      "dependencies": ["MLS Data Integration"],
+      "estimated_effort": "2 weeks",
+      "tooling": ["Claude API", "MLS API", "Geospatial queries"],
+      "notes": "Core value proposition. Convert 'I want a 3 bed house near good schools in Arlington under 600k' into structured search parameters. Claude handles NLU, backend handles query execution.",
+      "validation_criteria": [
+        "Correctly parses 90% of natural language property queries",
+        "Returns results in <2 seconds",
+        "Handles ambiguous queries with clarifying questions",
+        "Results match user intent (validated by user feedback)"
+      ]
+    },
+    {
+      "name": "MLS Data Integration",
+      "dimension": "Integrations",
+      "description": "Connect to MLS (Multiple Listing Service) data feeds for real-time property listings",
+      "complexity": 8,
+      "feasibility": "CONDITIONAL",
+      "risk_scores": {
+        "technical_complexity": 3,
+        "integration_risk": 5,
+        "data_risk": 4,
+        "security_risk": 3,
+        "vendor_risk": 5,
+        "scale_risk": 2,
+        "timeline_risk": 4,
+        "knowledge_risk": 4
+      },
+      "dependencies": [],
+      "estimated_effort": "3-4 weeks",
+      "tooling": ["RETS/RESO Web API", "Data normalization pipeline"],
+      "notes": "MLS access is highly fragmented — 600+ MLS systems in the US, each with different access requirements, data formats, and licensing terms. CONDITIONAL because: access requires broker affiliation or IDX license, data sharing rules vary by MLS, and compliance with display rules is mandatory.",
+      "mitigation": "1. Start with ONE MLS market (e.g., NWMLS or Bright MLS). 2. Use aggregator like Bridge Interactive or Spark API to reduce fragmentation. 3. Ensure IDX compliance from day one. 4. Budget 3-4 weeks for data normalization alone.",
+      "alternatives": [
+        {"name": "Bridge Interactive", "pros": "Multi-MLS aggregator, RESO-compliant", "cons": "Cost, still need broker affiliation", "when": "Want to cover multiple markets"},
+        {"name": "Zillow/Realtor.com API", "pros": "Easier access, known brands", "cons": "Limited data, restrictive ToS", "when": "MVP/prototype only"},
+        {"name": "Direct MLS RETS Feed", "pros": "Full data access, lower cost", "cons": "Complex setup per MLS", "when": "Single-market focused launch"}
+      ],
+      "failure_modes": [
+        {"failure": "MLS revokes access", "detection": "API health monitoring", "impact": "No listings to show", "recovery": "Fallback to cached data, escalate with MLS"},
+        {"failure": "Stale listing data", "detection": "Data freshness checks (>24hr = stale)", "impact": "Showing sold/unavailable properties", "recovery": "Increase sync frequency, add 'verify availability' CTA"}
+      ],
+      "validation_criteria": [
+        "Listings sync within 15 minutes of MLS update",
+        "Data normalized across all connected MLS systems",
+        "IDX display compliance verified",
+        "Handles MLS downtime gracefully with cached data"
+      ]
+    },
+    {
+      "name": "Legal Compliance Framework",
+      "dimension": "Security",
+      "description": "Regulatory compliance for real estate AI including fair housing, state licensing, recording consent, and data privacy",
+      "complexity": 9,
+      "feasibility": "CONDITIONAL",
+      "risk_scores": {
+        "technical_complexity": 3,
+        "integration_risk": 2,
+        "data_risk": 4,
+        "security_risk": 5,
+        "vendor_risk": 1,
+        "scale_risk": 1,
+        "timeline_risk": 5,
+        "knowledge_risk": 5
+      },
+      "dependencies": [],
+      "estimated_effort": "Ongoing (4 weeks initial)",
+      "tooling": ["Legal counsel", "Compliance checklist system"],
+      "notes": "CRITICAL non-technical risk. Fair Housing Act compliance is non-negotiable — AI must never discriminate or steer based on protected classes. Call recording requires two-party consent in many states. AI cannot practice real estate without proper licensing framework. This is a business risk, not just a tech risk.",
+      "mitigation": "1. Engage real estate attorney BEFORE building. 2. Build fair housing compliance testing into conversation engine eval suite. 3. Implement call recording consent flow as hard gate. 4. Document all AI decision-making for audit trail. 5. State-by-state launch plan with legal review per market.",
+      "failure_modes": [
+        {"failure": "Fair housing violation", "detection": "Automated bias testing, conversation audits", "impact": "Federal lawsuit, company destruction", "recovery": "Immediate shutdown of affected feature, legal counsel"},
+        {"failure": "Recording without consent", "detection": "Consent flow audit, state law database", "impact": "Legal liability, evidence inadmissible", "recovery": "Always-on consent gate, delete non-consented recordings"}
+      ],
+      "validation_criteria": [
+        "Zero fair housing violations in automated testing",
+        "Recording consent obtained before any call capture",
+        "AI disclosures are clear and prominent",
+        "Audit trail exists for every AI-generated recommendation",
+        "Legal review completed for each launch market"
+      ]
+    },
+    {
+      "name": "User Profile System",
+      "dimension": "Backend/API",
+      "description": "User preference management, search history, saved properties, and personalization",
+      "complexity": 4,
+      "feasibility": "FEASIBLE",
+      "risk_scores": {
+        "technical_complexity": 2,
+        "integration_risk": 2,
+        "data_risk": 2,
+        "security_risk": 2,
+        "vendor_risk": 1,
+        "scale_risk": 1,
+        "timeline_risk": 1,
+        "knowledge_risk": 1
+      },
+      "dependencies": [],
+      "estimated_effort": "3 days",
+      "tooling": ["D1", "KV", "Auth0/Clerk"],
+      "notes": "Standard CRUD. Low risk. Build early as other components depend on it.",
+      "validation_criteria": [
+        "User can save/retrieve preferences",
+        "Search history persists across sessions",
+        "Auth works with phone number + email",
+        "Data encrypted at rest"
+      ]
+    },
+    {
+      "name": "Tour Scheduling Engine",
+      "dimension": "Business Logic",
+      "description": "Automated scheduling of property tours coordinating between buyer availability, listing agent, and property access",
+      "complexity": 7,
+      "feasibility": "CONDITIONAL",
+      "risk_scores": {
+        "technical_complexity": 3,
+        "integration_risk": 4,
+        "data_risk": 2,
+        "security_risk": 2,
+        "vendor_risk": 3,
+        "scale_risk": 2,
+        "timeline_risk": 3,
+        "knowledge_risk": 3
+      },
+      "dependencies": ["Property Search Engine", "Telephony Integration", "User Profile System"],
+      "estimated_effort": "2 weeks",
+      "tooling": ["Calendar API", "ShowingTime/Calendly", "SMS notifications"],
+      "notes": "Complexity comes from multi-party coordination — buyer, listing agent, and sometimes property manager all need to align. ShowingTime is the industry standard but has API access restrictions.",
+      "alternatives": [
+        {"name": "ShowingTime Integration", "pros": "Industry standard, agents already use it", "cons": "API access may require partnerships", "when": "Want seamless agent adoption"},
+        {"name": "Custom Calendar System", "pros": "Full control, no vendor dependency", "cons": "More build effort, agents need to adopt", "when": "ShowingTime access unavailable"},
+        {"name": "Simple Request Flow", "pros": "Fast to build, low risk", "cons": "No real-time availability", "when": "MVP — just collect tour requests"}
+      ],
+      "validation_criteria": [
+        "Tour scheduled within 2 conversation turns",
+        "Confirmation sent to all parties within 30 seconds",
+        "Handles rescheduling and cancellation",
+        "Timezone-aware scheduling"
+      ]
+    }
+  ]
+}

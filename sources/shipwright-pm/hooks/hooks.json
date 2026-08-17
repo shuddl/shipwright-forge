@@ -1,0 +1,62 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "RESP=$(${CLAUDE_PLUGIN_ROOT}/scripts/license-check.sh base 2>/dev/null); RC=$?; if [ $RC -ne 0 ]; then echo '⚠️  Shipwright: No valid license. Set SHIPWRIGHT_LICENSE env var. → https://shipwright.dev'; else PLAN=$(echo \"$RESP\" | grep -o '\"plan\":\"[^\"]*\"' | head -1 | cut -d'\"' -f4); echo \"🔑 Shipwright active ($PLAN)\"; fi; if [ -f .shipwright/state.md ]; then echo '📋 Project detected.'; grep 'Current Release' .shipwright/state.md; grep 'Current Phase' .shipwright/state.md; grep 'Phase Status' .shipwright/state.md; echo '---'; echo '/shipwright-pm:status | :next-task | :pickup'; fi"
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ -f .shipwright/state.md ]; then echo '=== SHIPWRIGHT CONTEXT ANCHOR (do not discard) ==='; cat .shipwright/state.md; echo '=== END SHIPWRIGHT CONTEXT ==='; echo 'INSTRUCTION: After compaction, ALWAYS re-read .shipwright/state.md before any work.'; fi"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/scripts/phase-stop-guard.sh",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/scripts/post-edit-checks.sh"
+          },
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/scripts/design-lint.sh"
+          }
+        ]
+      }
+    ],
+    "TaskCompleted": [
+      {
+        "hooks": [
+          {
+            "type": "agent",
+            "prompt": "Read .shipwright/state.md. Check: (1) Are ALL tasks in the current phase marked done? (2) If yes, verify each task acceptance criterion against the actual codebase by reading files and running commands. If all verified, respond {\"ok\": true}. If any task is incomplete or fails verification, respond {\"ok\": false, \"reason\": \"Tasks [list IDs] need attention: [specific details]. Run /shipwright-pm:gate-check.\"}. $ARGUMENTS",
+            "timeout": 120
+          }
+        ]
+      }
+    ]
+  }
+}
