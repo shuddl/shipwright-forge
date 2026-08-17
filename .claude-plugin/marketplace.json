@@ -1,0 +1,13 @@
+{
+  "name": "shipwright-forge-local",
+  "owner": {
+    "name": "Shipwright"
+  },
+  "plugins": [
+    {
+      "name": "shipwright-forge",
+      "source": "./",
+      "description": "Universal autonomous goal-execution engine: DECODE → FORGE → CHART → RELAY → GATE → SHIP with a living Mission Map, quantified gates, and an artifact Armory."
+    }
+  ]
+}
