@@ -1,0 +1,22 @@
+{
+  "name": "shipwright-forge",
+  "version": "2.0.0",
+  "description": "Universal autonomous goal-execution engine. One command runs DECODE → FORGE → CHART → RELAY → GATE → SHIP on any goal (software, business, content, operations, research), forges missing skills into a reusable Armory, executes via relay agents with a baton protocol, enforces quantified phase gates, and maintains a living inverse-aesthetic Mission Map. Merges shipwright-pm and product-forge-analyzer.",
+  "author": {
+    "name": "Shipwright"
+  },
+  "keywords": [
+    "goal-execution",
+    "phase-gate",
+    "mission-map",
+    "skill-forge",
+    "armory",
+    "relay-agents",
+    "metrics",
+    "project-management"
+  ],
+  "commands": "./commands",
+  "agents": "./agents",
+  "skills": "./skills",
+  "hooks": "./hooks/hooks.json"
+}

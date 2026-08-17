@@ -1,0 +1,48 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ -f .shipwright/state.md ]; then echo '⚓ shipwright-forge mission detected:'; grep -m1 -E '\\*\\*Mission\\*\\*' .shipwright/state.md; grep -m1 -E '\\*\\*Current (Release|Phase|Status)\\*\\*' .shipwright/state.md; grep -E '\\*\\*Current Phase\\*\\*|\\*\\*Status\\*\\*' .shipwright/state.md | head -2; echo 'Map: .shipwright/map.html'; echo '/shipwright-forge:status | :relay | :pickup'; fi"
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ -f .shipwright/state.md ]; then echo '=== SHIPWRIGHT CONTEXT ANCHOR (do not discard) ==='; cat .shipwright/state.md; echo '=== END SHIPWRIGHT CONTEXT ==='; echo 'INSTRUCTION: After compaction, ALWAYS re-read .shipwright/state.md before any work.'; fi"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/scripts/stop-guard.sh",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/scripts/on-state-write.sh",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  }
+}
