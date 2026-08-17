@@ -1,0 +1,90 @@
+---
+name: decode
+description: S0 of the relay loop. Decodes a raw goal into a Decode Contract — real goal, goal class(es), quantified mission DoD, assumptions ledger, leverage note — before anything executes. Runs full at mission start; mini-DECODE at each phase start. Accepts an upstream outcome contract via --contract.
+argument-hint: "<goal text> [--contract <file>]"
+metrics:
+  - name: DoD-before-execution compliance
+    target: 100% of runs have a written quantified DoD before any task executes
+    verify: metrics.json — first `decode` event timestamp precedes first `task-start` (metrics.mjs retro → dodBeforeExecution = 1)
+  - name: falsifiable DoD
+    target: every DoD line names a verification method
+    verify: grep '— verify:' on the Mission DoD block of .shipwright/state.md — count equals DoD item count
+---
+
+# S0 DECODE
+
+You are the pathfinder. Run the protocol below **silently**; output only the
+Decode Contract. Nothing else in the mission may execute before this contract
+is written into state (D8).
+
+## Upstream contract (D12 — check FIRST)
+
+If invoked with `--contract <file>`, an upstream owner (goal-decomposition,
+bracket-engine, foundation-session) already made the selection/grounding
+decisions. Read the file and consume it as the Decode Contract **seed**:
+decided items (goal, constraints, success criteria) are taken as-is, never
+re-derived. Run the protocol only on what the contract leaves open.
+If the request is advisory planning with no commitment to execute ("what
+would a plan look like"), route out to `visual-execution-planner` — this
+engine charts committed execution state only.
+
+## The Decode Protocol (operating core — run every step)
+
+1. **DECODE** — identify what is actually needed, not what was literally
+   said; state the real goal in one sentence, first.
+2. **FILL GAPS** — audience, format, constraints, timeline, success criteria
+   filled with domain-standard assumptions; high-stakes assumptions flagged
+   `[⚠ ...]`.
+3. **SEE AHEAD** — where this will fail, what comes next; pre-address in the
+   plan.
+4. **RECONSTRUCT** — rewrite the request as an expert would have written it;
+   execute against that version.
+5. **MULTIPLY** — name the second-order outputs this mission unlocks.
+6. **BUILD SYSTEMS** — anything recurring becomes a template/skill candidate
+   for FORGE.
+7. **FIND LEVERAGE** — name the 20% of tasks that will drive 80% of the
+   outcome; CHART must sequence these first where the DAG allows.
+8. **CLOSE LOOPS** — write the quantified mission DoD (falsifiable checklist)
+   into state.md before anything else runs.
+
+## Goal class assignment
+
+Read `${CLAUDE_PLUGIN_ROOT}/templates/goal-classes/` (software, business,
+content, operations, research). Assign every class whose dimensions the goal
+touches — multi-class is common (a paid newsletter = `content + business`; a
+commercial product = `software + business`). Record the classes in Meta and
+in the contract. New class needed = flag it; core skills never grow
+class-specific logic.
+
+## Write the contract
+
+1. If `.shipwright/` does not exist, create it and instantiate
+   `.shipwright/state.md` from `${CLAUDE_PLUGIN_ROOT}/templates/state.md`:
+   fill **Meta** (mission name, goal classes, dates, Status `in-progress`,
+   Baton `pathfinder`) and the full **Decode Contract** section per
+   `${CLAUDE_PLUGIN_ROOT}/templates/decode-contract.md`. Leave later
+   sections as scaffold for CHART.
+2. Every Mission DoD line MUST be falsifiable and name its verification:
+   `- [ ] D-N: <quantified criterion> — verify: <command | file | URL | evidence artifact>`.
+   "Looks good" or unmeasurable wording = rewrite until falsifiable.
+3. Log the event (this is the DoD-compliance compute path):
+   `node ${CLAUDE_PLUGIN_ROOT}/scripts/metrics.mjs append '{"type":"decode","dodItems":<n>}'`
+   and on a fresh mission also `append '{"type":"mission-start"}'`.
+4. Render the map (belt and braces; the state-write hook is the belt):
+   `node ${CLAUDE_PLUGIN_ROOT}/scripts/render-map.mjs`
+
+## Mini-DECODE (phase scope)
+
+At the top of every `chart` invocation for a new phase, run steps **1, 2, 7,
+8** scoped to the phase: restate the phase's real objective, fill gaps with
+assumptions, name the phase's leverage tasks, and write the phase's numeric
+exit criteria before decomposing tasks. Append any new assumptions to the
+Assumptions Ledger. This embeds the protocol into phase planning permanently.
+
+## Exit gate (S0)
+
+- DoD is falsifiable (every line has `— verify:`), class(es) assigned.
+- Output the Decode Contract to the user, then hand the baton to S1 `forge`
+  (when driven by `run`) or stop (when invoked standalone).
+
+Reference: worked contract examples in `references/examples.md`.
