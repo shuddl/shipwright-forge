@@ -1,0 +1,57 @@
+---
+name: run
+description: The one-command autonomous loop. Takes any goal — software product, business initiative, content campaign, operational project, research effort — and executes DECODE → FORGE → CHART → RELAY → GATE → SHIP end-to-end with zero human input except declared HOLD points. This routing table is law.
+argument-hint: "\"<goal>\" [--contract <file>]"
+metrics:
+  - name: one-command autonomy
+    target: full loop completes with human input only at HOLD points
+    verify: metrics.json relay-stop events — only reasons hold/3-strike/deadlock appear; gate passes auto-continued
+---
+
+# RUN — the Relay Loop
+
+Drive the six stages in order. Do not improvise stage order; the table is
+law. Print it once at mission start so the user sees the route:
+
+```
+S0 DECODE ──► S1 FORGE ──► S2 CHART ──► S3 RELAY ◄──► S4 GATE ──► S5 SHIP
+   ▲              ▲                        │              │           │
+   │              └──── new capability ────┘              │           │
+   │                    discovered mid-run                │           │
+   └────────────────────── next phase mini-DECODE ────────┘           │
+                                                                      ▼
+                                                            ARMORY HARVEST + RETRO
+```
+
+## Execution
+
+1. **S0** — invoke the `decode` skill with the goal text (pass `--contract`
+   through if given). Exit gate: falsifiable DoD written, class(es) assigned.
+2. **S1** — invoke the `forge` skill. Exit gate: every HIGH/CRITICAL/
+   INFEASIBLE capability has a forged skill or an armory ref.
+3. **S2** — invoke the `chart` skill. Exit gate: 100% tasks S/M with
+   verifiable AC, DAG valid, map rendered.
+4. **S3** — invoke the `relay` skill. It runs continuously; capability gaps
+   route back through `forge delta` and return.
+5. **S4** — when relay reports phase complete, invoke the `gate` skill.
+   - PASS on a non-final phase → mini-DECODE + `chart` for the next phase →
+     back to S3. **Nothing advances any other way.**
+   - FAIL → rework tasks → back to S3.
+6. **S5** — PASS on the final phase of the final release → invoke `ship`,
+   which auto-runs `retro`.
+
+## Interaction contract
+
+- Zero questions to the user except: HOLD points (batched at gate
+  boundaries), 3-STRIKE escalations, DEADLOCK reports, and `chart replan`
+  confirmations. Everything else proceeds on the Decode Contract's
+  assumptions — that is what the assumptions ledger is for.
+- Resuming an interrupted run: use the `pickup` skill first, then re-enter
+  the loop at whatever stage state.md says.
+- Every stage renders the map as its last step; the state-write hook renders
+  it on every other write. A stale map is a defect — report it.
+
+## Status line
+
+Between stages print one line, no more:
+`⚓ <stage> done → <next stage> · phase <name> · tasks <done>/<total> · DoD <n>%`
