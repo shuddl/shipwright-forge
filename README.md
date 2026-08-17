@@ -83,28 +83,35 @@ metrics.json as a relay idle event.
 
 ## The Mission Map
 
-`.shipwright/map.html` — a single self-contained file (inline CSS, vanilla
-JS, zero network; renders identically offline). Pure `#000` canvas, `#FFF`
-text, `#39FF14` accent held to ≤3 instances per viewport (baton, active
-gate, one critical metric). Raleway 200 headings, Arimo data. **Completion
-inverts polarity**: done phases and tasks render as white blocks — progress
-reads as light overtaking the canvas, and at 100% the map has inverted
-itself. Left 28% phase spine with gates as cut-lines; right 72% task field;
-top-right metric cluster; right-edge Human Lane of hollow markers that fill
-on resolution. Click a phase for gate criteria, a task for its acceptance
-evidence, the baton for the last 5 relay entries, the DoD % for the
-line-by-line mission checklist; `j`/`k` walk phases.
+The map opens by itself when a mission starts, resumes, or reports status,
+and it is written for the person who owns the outcome, not the person who
+built the engine. At the top, in one sentence, is the thing you are getting.
+Under it runs the journey line: a track from start to a labeled finish line,
+where finished steps are solid light, the step being built now carries the
+single green marker at exactly how far through it the crew is, and unstarted
+steps wait as outlines — so "where is this and where is it going" is
+answered by shape alone. One line beneath gives today's date, a projected
+finish date (always labeled an estimate), how much build time remains versus
+how long things have sat waiting on you, and, when you're behind the target,
+by how many days. If anything needs you, the largest card on the page says
+so in plain words — what to do, how long it has waited, what doing it
+unblocks; when nothing does, a single quiet line says the crew is building.
+Below that, each step tells its story in a sentence or two, and when the
+mission finishes the whole page turns light and becomes a delivery summary:
+every promise checked off, links to what you now own, and what to do with
+each. The page refreshes itself every 20 seconds and keeps your place.
 
-The map also answers *when, what's left, and what it needs from you*:
-passed phases carry their completion timestamp on the spine and the mast
-shows last activity; the task field header counts done/total with a
-worst-case minutes-remaining estimate (S ≤ 10, M ≤ 30) and names the next
-selectable tasks per the DAG (`▸` marks their rows); a **needs you** panel
-(inverted block) appears only when Human Lane asks or `needs-human` tasks
-are waiting, listing each with its date and follow-up task; and a
-bottom-right **history** strip links every archived per-gate snapshot, so
-the mission's inversion can be scrubbed end to end. All of it derives from
-state.md and metrics.json at render time; nothing is separately maintained.
+Mechanics unchanged underneath: one self-contained file at
+`.shipwright/map.html`, zero network, re-rendered by hook on every state
+write, `#39FF14` held to ≤3 instances. Every technical detail the map used
+to show — IDs, crew assignments, criteria, commands, evidence tags,
+timestamps — survives inside "engine room" expanders on each card (`e`
+toggles all, `j`/`k` walk steps). The owner-facing sentences come from
+`plain:` fields written by the model at decode/chart/gate/ship time; the
+renderer never invents English, chart fails its exit gate if a plain field
+is missing, and `pickup` backfills older missions in one pass.
+`scripts/open-map.sh` handles the auto-launch with a 10-minute debounce so
+re-renders never spawn duplicate tabs.
 
 A PostToolUse hook re-renders the map on **every** write to
 `.shipwright/state.md`, and every stage skill renders it again as its last

@@ -1,6 +1,6 @@
 {
   "name": "shipwright-forge",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "Universal autonomous goal-execution engine. One command runs DECODE \u2192 FORGE \u2192 CHART \u2192 RELAY \u2192 GATE \u2192 SHIP on any goal (software, business, content, operations, research), forges missing skills into a reusable Armory, executes via relay agents with a baton protocol, enforces quantified phase gates, and maintains a living inverse-aesthetic Mission Map. Merges shipwright-pm and product-forge-analyzer.",
   "author": {
     "name": "Shipwright"
