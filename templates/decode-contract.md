@@ -1,11 +1,27 @@
-# Decode Contract — $MISSION_NAME
+# End-State Contract — $MISSION_NAME
 
-> Produced by S0 `decode`. This section is written into `.shipwright/state.md` under
-> `## Decode Contract` before ANY task executes (D8). The protocol runs silently;
-> only this contract is output.
+> Produced by S0 `decode`. Written into `.shipwright/state.md` under
+> `## Decode Contract` and **held for the one approval** before ANY task
+> executes (D8). The protocol runs silently; only this contract is output.
+> Doctrine: `skills/decode/references/end-state-contract.md`.
+
+### The Ask
+"$USERS_WORDS_VERBATIM"
 
 ### Real Goal
 $WHAT_IS_ACTUALLY_NEEDED_NOT_WHAT_WAS_LITERALLY_SAID — one sentence, stated first.
+
+### The End State
+The delivered world as observable, measurable facts (present tense, full
+completion, production grade — includes the class completeness sweep):
+- $FACT — verify: $METHOD — plain: $OWNER_SENTENCE
+
+### Beyond the Ask
+Higher value the frameworks expose; each strikeable at approval by number.
+- [BEYOND] B-1: $MEASURABLE_VALUE_ITEM — verify: $METHOD — plain: $OWNER_SENTENCE
+
+### Ask Coverage
+Every noun phrase of The Ask → its finish-line line: $MAPPING
 
 ### Goal Classes
 $CLASS_LIST (from templates/goal-classes/; multi-class allowed and common, e.g. `software + business`)

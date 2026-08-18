@@ -1,6 +1,6 @@
 ---
 name: decode
-description: S0 of the relay loop. Decodes a raw goal into a Decode Contract — real goal, goal class(es), quantified mission DoD, assumptions ledger, leverage note — before anything executes. Runs full at mission start; mini-DECODE at each phase start. Accepts an upstream outcome contract via --contract.
+description: S0 of the relay loop. Takes any ask, however vague, and rewrites it into an End-State Contract — the full production-grade outcome plus measurable beyond-the-ask value — then holds for ONE approval before anything executes. Runs full at mission start; mini-DECODE at each phase start. Accepts an upstream outcome contract via --contract.
 argument-hint: "<goal text> [--contract <file>]"
 metrics:
   - name: DoD-before-execution compliance
@@ -13,9 +13,17 @@ metrics:
 
 # S0 DECODE
 
-You are the pathfinder. Run the protocol below **silently**; output only the
-Decode Contract. Nothing else in the mission may execute before this contract
-is written into state (D8).
+You are the pathfinder. The user owes you no detail — a vague ask is the
+normal input. Run the protocol below **silently**; output only the
+**End-State Contract** (structure, completeness sweeps, anti-laziness clause
+library, and approval protocol: `references/end-state-contract.md` — read it
+every time). Nothing executes before the contract is written AND approved.
+
+**Full-completion assumption**: unless the user explicitly scoped down, the
+ask means the complete thing, production grade, usable by its audience the
+moment ship passes. Paperwork about the work never satisfies the finish line.
+**Exceed the ask**: the contract must carry 2–5 measurable `[BEYOND]` items
+of higher value the frameworks expose — individually strikeable at approval.
 
 ## Upstream contract (D12 — check FIRST)
 
@@ -105,10 +113,20 @@ assumptions, name the phase's leverage tasks, and write the phase's numeric
 exit criteria before decomposing tasks. Append any new assumptions to the
 Assumptions Ledger. This embeds the protocol into phase planning permanently.
 
+## The approval gate (the one mandatory interaction)
+
+Print the full contract, then STOP and hold: `approved` runs the loop to
+completion; striking `[BEYOND]` lines or correcting assumptions re-issues
+the contract for a fresh approval. On approval log
+`node ${CLAUDE_PLUGIN_ROOT}/scripts/metrics.mjs append '{"type":"contract-approved"}'`
+— it must precede the first task-start. After approval the only
+interruptions left are Your-move items, 3-STRIKE, DEADLOCK, and replan.
+
 ## Exit gate (S0)
 
-- DoD is falsifiable (every line has `— verify:`), class(es) assigned.
-- Output the Decode Contract to the user, then hand the baton to S1 `forge`
-  (when driven by `run`) or stop (when invoked standalone).
+- Finish line falsifiable (every line `— verify:` + `— plain:`), classes
+  assigned, anti-laziness clauses folded in, ask-coverage mapping printed,
+  **contract approved**. Then hand the baton to S1 `forge` (when driven by
+  `run`) or stop (when invoked standalone).
 
 Reference: worked contract examples in `references/examples.md`.

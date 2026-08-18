@@ -26,10 +26,11 @@ S0 DECODE ──► S1 FORGE ──► S2 CHART ──► S3 RELAY ◄──► 
 ## Execution
 
 1. **S0** — invoke the `decode` skill with the goal text (pass `--contract`
-   and `--interview` through if given; `--interview` batches the high-stakes
-   questions once before the contract is written — recommended for missions
-   expected to live months). Exit gate: falsifiable DoD written, class(es)
-   assigned, mission registered in the fleet.
+   and `--interview` through if given). Decode rewrites the ask — however
+   vague — into the End-State Contract (full production-grade completion +
+   measurable [BEYOND] items) and **holds for the one approval**. Nothing
+   past this line runs before `approved`. Exit gate: contract approved,
+   classes assigned, mission registered in the fleet.
 2. **S1** — invoke the `forge` skill. Exit gate: every HIGH/CRITICAL/
    INFEASIBLE capability has a forged skill or an armory ref.
 3. **S2** — invoke the `chart` skill. Exit gate: 100% tasks S/M with
@@ -45,10 +46,12 @@ S0 DECODE ──► S1 FORGE ──► S2 CHART ──► S3 RELAY ◄──► 
 
 ## Interaction contract
 
-- Zero questions to the user except: HOLD points (batched at gate
-  boundaries), 3-STRIKE escalations, DEADLOCK reports, and `chart replan`
-  confirmations. Everything else proceeds on the Decode Contract's
-  assumptions — that is what the assumptions ledger is for.
+The user's surface is three moves: say anything · approve the contract ·
+answer Your-move items. Zero questions otherwise — only: the S0 approval
+gate (the one mandatory interaction), HOLD points (batched at gate
+boundaries), 3-STRIKE escalations, DEADLOCK reports, and `chart replan`
+confirmations. Everything else proceeds on the contract's assumptions —
+that is what the assumptions ledger is for.
 - Resuming an interrupted run: use the `pickup` skill first, then re-enter
   the loop at whatever stage state.md says.
 - Every stage renders the map as its last step; the state-write hook renders

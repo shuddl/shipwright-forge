@@ -16,12 +16,21 @@ table below, which is law.
 ## Quickstart
 
 ```
-/shipwright-forge:run "Launch a paid weekly newsletter: positioning, first 4 issues, landing copy, pricing decision, launch checklist — 30 days"
+/shipwright-forge:run "a paid newsletter"
 ```
 
-That is the whole interface. The loop asks for input only at declared HOLD
-points. Everything else: `:status` any time, `:map open` to see the mission,
-`:pickup` to resume a mission mid-flight.
+Vague is fine — detail is the engine's job, not yours. Your surface is
+three moves: **say anything → approve the contract → answer "Your move"
+items.** Decode rewrites any ask into an End-State Contract: the complete,
+production-grade outcome (full completion is the standing assumption — a
+review or a plan never counts as the product), plus 2–5 measurable
+`[BEYOND]` items where the mission exceeds the ask, plus checkable
+anti-laziness clauses (no stubs ship, flows exercised not rendered, failure
+paths proven, every ✅ carries executed evidence). You approve it once,
+striking any `[BEYOND]` line or correcting any assumption in the same
+reply, and the loop runs to completion. Works for anything, not just
+software: business initiatives, content, operations, research. Anytime:
+`:status`, `:map open`, `:pickup` to resume mid-flight.
 
 ## Install (local, verified on Claude Code 2.1.233)
 
