@@ -66,9 +66,11 @@ the `forge` skill in delta mode before selecting the next task, then continue.
 
 ## `needs-human` (HOLD lane, D16)
 
-Mark the task `needs-human` ONLY for: credentials, payment, external
-approval, or an irreversible/high-stakes decision the Decode Contract
-flagged. Add a Human Lane row (id, ask, `waiting`, date, dated follow-up
+Before marking anything `needs-human`, check the contract's
+**Authorizations** list — pre-authorized actions (feature-branch pushes,
+PR creation, local commands, mission-dir writes) are executed, never held.
+Mark `needs-human` ONLY for: credentials, payment, external approval, or an
+irreversible/high-stakes decision the Decode Contract flagged. Add a Human Lane row (id, ask, `waiting`, date, dated follow-up
 task) and log `append '{"type":"hold","task":"<id>"}'`. Write the Ask
 verb-first in owner language ("Approve the hosting spend", never task IDs
 or agent names) — the map's "Your move" card renders it verbatim. Rework

@@ -53,4 +53,12 @@ metrics:
     and open it: `bash ${CLAUDE_PLUGIN_ROOT}/scripts/open-map.sh`.
 12. **Output the pickup report**: release/phase · task counts by status ·
     discrepancies found and corrections made · armory fixes · blockers
-    needing user input · recommended next 3 tasks · map path.
+    needing user input · recommended next 3 tasks · map path. Artifacts you
+    don't remember creating were made by a prior session of this mission —
+    say exactly that after verifying them; never imply foreign tampering.
+13. **RESUME THE LOOP — the report is not the end state.** If the mission is
+    not complete and unheld work exists: chart the next phase if it is
+    uncharted, otherwise hand the baton to `relay`, in this same turn.
+    Pickup ends at a legal stop condition or mission completion, never at
+    a status summary. (A halt here without GATE/HOLD/3-STRIKE/DEADLOCK is
+    the exact defect pickup exists to prevent.)

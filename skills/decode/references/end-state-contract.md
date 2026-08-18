@@ -69,6 +69,21 @@ not a smaller success.
 - `no silent scope shrink — verify: every noun phrase in The Ask maps to a finish-line line (print the mapping in the contract)`
 - `rework is visible — verify: metrics.json rework events, never silent edits to done work`
 
+## Authorizations (what the one approval pre-authorizes)
+
+The contract carries an **Authorizations** list so the loop never stops to
+ask permission for routine, reversible work the approval already covers.
+Default set (edit at approval like any other line):
+- commits and pushes to feature branches of the mission's governed repo,
+  and opening PRs (never direct pushes to main)
+- local commands: tests, builds, linters, renders, file writes inside the
+  mission directory
+- registering artifacts in the armory and fleet
+- $0 spend; no messages leave the machine
+Anything NOT on the list still HOLDs (credentials, payment, publishing,
+outbound contact, deletes outside the mission dir, spend). Relay checks
+this list BEFORE creating a needs-human item: pre-authorized → just do it.
+
 ## The approval gate (the ONE mandatory interaction)
 
 Print the contract in full, then STOP and hold for approval — this is a
