@@ -43,6 +43,18 @@ Restart the session; `claude plugin details shipwright-forge` shows the
 component inventory. Hooks (map re-render on state writes, stop guard,
 context anchor) register automatically.
 
+**Updates are not automatic.** A running session keeps the engine version
+it loaded at start. After any upgrade: `claude plugin marketplace update
+shipwright-forge-local && claude plugin install
+shipwright-forge@shipwright-forge-local`, then START A NEW SESSION — and
+prune stale cache versions (`ls ~/.claude/plugins/cache/shipwright-forge-local/shipwright-forge/`
+should show only the current one). The session banner prints the engine
+version so a stale session is visible instantly. One capability, one owner:
+keep the old `shipwright-pm` plugin uninstalled (its commands live here as
+aliases), and prefer running missions in sessions without other
+loop-runner plugins active — competing SessionStart directives are a real
+source of scope drift.
+
 ## The Relay Loop — this routing table is law
 
 ```

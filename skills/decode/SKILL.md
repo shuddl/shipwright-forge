@@ -92,18 +92,18 @@ class-specific logic.
 5. Render the map (belt and braces; the state-write hook is the belt):
    `node ${CLAUDE_PLUGIN_ROOT}/scripts/render-map.mjs`
 
-## `--interview` (opt-in thorough foundation)
+## Questions (DEFAULT: ask until you have what you need — once)
 
-With the `--interview` flag, do NOT silently assume the high-stakes gaps.
-After running protocol steps 1–7, take every assumption you would have
-flagged `[⚠ ...]` and convert it into a question. Ask them as ONE batched
-set (maximum 7 — if more, keep the 7 most consequential and assume the
-rest): typically audience, deadline, budget/constraints, what "done" means
-to the user, hard boundaries that should trigger a HOLD, and existing
-assets to build on. Low-stakes gaps are still assumed — the interview never
-becomes a drip-feed. Record answers in the contract as facts (Answers
-ledger) and only the leftovers as assumptions. Without the flag, behavior
-is unchanged: assume, flag, print, proceed.
+After protocol steps 1–7, look at every assumption you would flag
+`[⚠ high-stakes]`. If any exist, ASK instead of assuming — as ONE batched
+set, maximum 7 (keep the most consequential, assume the rest): typically
+audience, deadline, budget/constraints, what "done" means to the user, hard
+boundaries that should trigger a HOLD, and existing assets to build on.
+Low-stakes gaps are always assumed silently — never drip-feed, never ask
+what a competent professional would just decide. If nothing is high-stakes,
+ask nothing. Record answers as facts (Answers ledger); only leftovers
+become assumptions. `--assume` skips questions entirely (everything flagged
+instead); `--interview` remains as an alias for the default behavior.
 
 ## Mini-DECODE (phase scope)
 

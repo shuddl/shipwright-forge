@@ -26,8 +26,9 @@ S0 DECODE ──► S1 FORGE ──► S2 CHART ──► S3 RELAY ◄──► 
 ## Execution
 
 1. **S0** — invoke the `decode` skill with the goal text (pass `--contract`
-   and `--interview` through if given). Decode rewrites the ask — however
-   vague — into the End-State Contract (full production-grade completion +
+   or `--assume` through if given). Decode asks its one batched set of
+   questions IF anything high-stakes can't be safely assumed, then rewrites
+   the ask into the End-State Contract (full production-grade completion +
    measurable [BEYOND] items) and **holds for the one approval**. Nothing
    past this line runs before `approved`. Exit gate: contract approved,
    classes assigned, mission registered in the fleet.

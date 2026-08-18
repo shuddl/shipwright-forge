@@ -6,7 +6,10 @@
 
 [ -f .shipwright/state.md ] || exit 0
 
-echo '⚓ shipwright-forge mission detected:'
+# Print the engine version so a stale session is visible instantly —
+# plugins do NOT auto-update running sessions; restart after upgrades.
+V=$(grep -m1 '"version"' "${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json" 2>/dev/null | sed -E 's/[^0-9.]//g')
+echo "⚓ shipwright-forge mission detected (engine v${V:-unknown}):"
 grep -m1 -E '\*\*Mission\*\*' .shipwright/state.md
 grep -m1 -E '\*\*Current Phase\*\*' .shipwright/state.md
 grep -m1 -E '^\- \*\*Status\*\*' .shipwright/state.md
