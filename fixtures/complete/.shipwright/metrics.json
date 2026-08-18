@@ -1,0 +1,227 @@
+{
+  "schema": 1,
+  "events": [
+    {
+      "ts": "2026-08-17T10:47:22.580Z",
+      "type": "task-start",
+      "task": "T-006",
+      "size": "M"
+    },
+    {
+      "ts": "2026-08-17T10:48:45.117Z",
+      "type": "task-done",
+      "task": "T-003",
+      "size": "M"
+    },
+    {
+      "ts": "2026-08-17T10:48:45.146Z",
+      "type": "task-done",
+      "task": "T-004",
+      "size": "M"
+    },
+    {
+      "ts": "2026-08-17T10:48:45.175Z",
+      "type": "task-done",
+      "task": "T-005",
+      "size": "M"
+    },
+    {
+      "ts": "2026-08-17T10:48:45.205Z",
+      "type": "task-done",
+      "task": "T-006",
+      "size": "M"
+    },
+    {
+      "ts": "2026-08-17T10:48:45.271Z",
+      "type": "state-write"
+    },
+    {
+      "ts": "2026-08-17T10:48:45.302Z",
+      "type": "map-render"
+    },
+    {
+      "ts": "2026-08-17T10:48:45.446Z",
+      "type": "gate",
+      "gate": "core-engine",
+      "verdict": "PASS",
+      "criteriaPass": 2,
+      "criteriaTotal": 2,
+      "rework": 0
+    },
+    {
+      "ts": "2026-08-17T10:49:37.444Z",
+      "type": "state-write"
+    },
+    {
+      "ts": "2026-08-17T10:49:37.476Z",
+      "type": "map-render"
+    },
+    {
+      "ts": "2026-08-17T10:49:37.505Z",
+      "type": "task-start",
+      "task": "T-007",
+      "size": "M"
+    },
+    {
+      "ts": "2026-08-17T10:49:37.534Z",
+      "type": "task-done",
+      "task": "T-007",
+      "size": "M"
+    },
+    {
+      "ts": "2026-08-17T10:49:37.564Z",
+      "type": "task-start",
+      "task": "T-008",
+      "size": "S"
+    },
+    {
+      "ts": "2026-08-17T10:49:37.591Z",
+      "type": "task-done",
+      "task": "T-008",
+      "size": "S"
+    },
+    {
+      "ts": "2026-08-17T10:49:37.792Z",
+      "type": "gate",
+      "gate": "validation",
+      "verdict": "PASS",
+      "criteriaPass": 2,
+      "criteriaTotal": 2,
+      "rework": 0
+    },
+    {
+      "ts": "2026-08-17T10:50:27.390Z",
+      "type": "ship",
+      "release": "mvp"
+    },
+    {
+      "ts": "2026-08-17T10:50:27.453Z",
+      "type": "state-write"
+    },
+    {
+      "ts": "2026-08-17T10:50:27.484Z",
+      "type": "map-render"
+    },
+    {
+      "ts": "2026-08-17T10:51:11.511Z",
+      "type": "state-write"
+    },
+    {
+      "ts": "2026-08-17T10:51:11.552Z",
+      "type": "map-render"
+    },
+    {
+      "ts": "2026-08-17T10:51:11.632Z",
+      "type": "map-render"
+    },
+    {
+      "ts": "2026-08-17T10:53:11.194Z",
+      "type": "state-write"
+    },
+    {
+      "ts": "2026-08-17T10:53:11.229Z",
+      "type": "map-render"
+    },
+    {
+      "ts": "2026-08-17T11:02:18.353Z",
+      "type": "state-write"
+    },
+    {
+      "ts": "2026-08-17T11:02:18.385Z",
+      "type": "map-render"
+    },
+    {
+      "ts": "2026-08-17T18:12:04.265Z",
+      "type": "map-render"
+    },
+    {
+      "ts": "2026-08-17T22:20:07.673Z",
+      "type": "map-render"
+    },
+    {
+      "ts": "2026-08-17T23:17:30.448Z",
+      "type": "map-render"
+    },
+    {
+      "ts": "2026-08-17T23:20:06.243Z",
+      "type": "map-render"
+    }
+  ],
+  "rollup": {
+    "computedAt": "2026-08-17T23:20:06.243Z",
+    "eventCount": 29,
+    "firstPassGateRate": 1,
+    "gatesSeen": 2,
+    "reworkRatio": 0,
+    "tasksDone": 6,
+    "reworkTasks": 0,
+    "avgCycleMinutes": {
+      "S": 0,
+      "M": 0.7
+    },
+    "mapFreshness": 1,
+    "stateWrites": 6,
+    "mapRenders": 11,
+    "armoryForged": 0,
+    "armoryReused": 0,
+    "armoryReuseRate": null,
+    "relayIdleEvents": 0,
+    "relayStops": [],
+    "holds": 0,
+    "capabilityGaps": 0,
+    "dodBeforeExecution": 0
+  },
+  "missionRollups": [
+    {
+      "mission": "mdsite",
+      "computedAt": "2026-08-17T10:51:11.594Z",
+      "eventCount": 42,
+      "firstPassGateRate": 1,
+      "gatesSeen": 3,
+      "reworkRatio": 0,
+      "tasksDone": 8,
+      "reworkTasks": 0,
+      "avgCycleMinutes": {
+        "S": 0,
+        "M": 1.1
+      },
+      "mapFreshness": 1,
+      "stateWrites": 9,
+      "mapRenders": 9,
+      "armoryForged": 1,
+      "armoryReused": 1,
+      "armoryReuseRate": 1,
+      "relayIdleEvents": 0,
+      "relayStops": [],
+      "holds": 0,
+      "capabilityGaps": 0,
+      "dodBeforeExecution": 1,
+      "excellence": {
+        "firstPassGateRate": {
+          "value": 1,
+          "verdict": "excellent"
+        },
+        "reworkRatio": {
+          "value": 0,
+          "verdict": "excellent"
+        },
+        "mapFreshness": {
+          "value": 1,
+          "verdict": "excellent"
+        },
+        "armoryReuseRate": {
+          "value": 1,
+          "verdict": "excellent"
+        },
+        "dodBeforeExecution": {
+          "value": 1,
+          "verdict": "excellent"
+        },
+        "relayIdleEvents": {
+          "value": 0,
+          "verdict": "excellent"
+        }
+      }
+    }
+  ]
+}

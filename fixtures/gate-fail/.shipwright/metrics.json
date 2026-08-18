@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "events": [
+    {
+      "ts": "2026-08-18T09:00:00Z",
+      "type": "mission-start"
+    },
+    {
+      "ts": "2026-08-18T09:01:00Z",
+      "type": "decode",
+      "dodItems": 1
+    },
+    {
+      "ts": "2026-08-18T09:05:00Z",
+      "type": "task-start",
+      "task": "T-001",
+      "size": "S"
+    },
+    {
+      "ts": "2026-08-18T09:10:00Z",
+      "type": "task-done",
+      "task": "T-001",
+      "size": "S"
+    },
+    {
+      "ts": "2026-08-18T09:20:00Z",
+      "type": "gate",
+      "gate": "build",
+      "verdict": "FAIL",
+      "criteriaPass": 0,
+      "criteriaTotal": 1,
+      "rework": 1
+    },
+    {
+      "ts": "2026-08-18T09:21:00Z",
+      "type": "task-rework",
+      "task": "T-002"
+    },
+    {
+      "ts": "2026-08-18T09:30:00Z",
+      "type": "hold",
+      "task": "T-003"
+    },
+    {
+      "ts": "2026-08-18T09:31:00Z",
+      "type": "hold",
+      "task": "T-004"
+    },
+    {
+      "ts": "2026-08-18T09:55:00Z",
+      "type": "gate",
+      "gate": "build",
+      "verdict": "PASS",
+      "criteriaPass": 1,
+      "criteriaTotal": 1,
+      "rework": 0
+    },
+    {
+      "ts": "2026-08-18T09:56:00Z",
+      "type": "state-write"
+    },
+    {
+      "ts": "2026-08-18T09:56:01Z",
+      "type": "map-render"
+    }
+  ],
+  "rollup": {},
+  "missionRollups": []
+}
