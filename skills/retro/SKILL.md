@@ -54,7 +54,13 @@ Under § Metrics Snapshot append:
 - 2 lines: what the metrics say (worst trend + best trend),
 - 1 line: ONE process change for the next mission.
 
-## 5 — Durability compaction (D17)
+## 5 — Engine self-audit
+
+Run `bash ${CLAUDE_PLUGIN_ROOT}/scripts/audit.sh` and include its PASS/FAIL
+summary in the retro note. A failing engine audit is a finding about the
+tool, reported alongside the mission's own metrics — never silently skipped.
+
+## 6 — Durability compaction (D17)
 
 - `node ${CLAUDE_PLUGIN_ROOT}/scripts/metrics.mjs compact "<mission>"` —
   rolls events into the per-mission rollup, keeps a short live tail.
