@@ -92,7 +92,10 @@ dependencies allow. Relay continues on all non-dependent tasks.
    `append '{"type":"relay-stop","reason":"deadlock"}'`.
 
 Any other halt gets logged by the Stop hook as a relay idle event — a D7 and
-Excellence failure.
+Excellence failure. **Whatever halts you, print the pause block before the
+turn ends**: `⚓ MISSION PAUSED — <which stop condition, or "turn boundary">`
+· `▶ Next: <exact resume command>` · one clause on what resumes. Zero-clarity
+stops are defects even when the halt itself is legal.
 
 ## Relay Log durability (D17)
 

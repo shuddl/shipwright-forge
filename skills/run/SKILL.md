@@ -65,3 +65,15 @@ open tab live-refreshes itself every 20 seconds.
 
 Between stages print one line, no more:
 `⚓ <stage> done → <next stage> · phase <name> · tasks <done>/<total> · DoD <n>%`
+
+## End-of-turn contract (a silent stop is a defect)
+
+NEVER end a turn without printing the pause block — three lines:
+`⚓ MISSION PAUSED — <why: GATE | HOLD | 3-STRIKE | DEADLOCK | turn boundary>`
+`▶ Next: <the exact command or action that resumes the loop>`
+`  <what happens when it resumes, one clause>`
+This applies to every halt, including ones the harness forces (long turn,
+permission prompt, compaction). If the halt is not one of the four legal
+stop conditions, say "turn boundary" and name `/shipwright-forge:relay` as
+the resume. The Stop hook prints a fallback block, but the skill owns the
+first, richer version.
