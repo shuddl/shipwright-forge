@@ -1,0 +1,40 @@
+# Changelog — shipwright-forge
+
+## [2.5.0] - 2026-08-18
+- Failure paths fired for real: kept test suite (13 tests) proving gate
+  failure math (first-pass < 100%, rework > 0%), 3-strike escalation text,
+  deterministic DEADLOCK cycle naming (`scripts/dag-check.mjs`), HOLD
+  batching with dated follow-ups, stop-guard reasons, verify.sh failure
+  exits, map jargon-freedom across three fixture states, open-map debounce.
+- `scripts/audit.sh`: 8 permanent re-runnable DoD checks, proven in both
+  directions; wired into `retro`.
+- Harness transparency: verify.sh transcribes every harness command +
+  provenance tag + stderr tail to `.shipwright/gates/harness-<date>.log`.
+- Repo hygiene: fixtures/ formalized with READMEs, LICENSE, this file.
+
+## [2.4.x] - 2026-08-17/18
+- 2.4.1: hooks double-declaration fix (hooks could fail to load);
+  questions-by-default decode; engine version in session banner; cache
+  purge + update ritual documented; shipwright-pm uninstalled (one owner).
+- 2.4.0: End-State Contract — full-completion assumption, [BEYOND] items,
+  checkable anti-laziness clauses, single mandatory approval gate.
+
+## [2.3.x] - 2026-08-17
+- 2.3.2: paperwork cannot ship as product (decode product test, chart
+  deliverable-first criteria, ship product-smoke + scope-honesty banner).
+- 2.3.1: no silent stops — Stop hook derives why + prints the resume.
+- 2.3.0: Mission Map v2 — owner-first journey line, Your move, story cards,
+  engine rooms, projection engine, auto-launch, live refresh, plain: schema.
+
+## [2.2.0] - 2026-08-17
+- Fleet portfolio view, --interview intake, calendar layer (targets/OVERDUE/
+  deltas), pickup staleness nudge, shared state parser.
+
+## [2.1.0] - 2026-08-17
+- Map v2.1: needs-you panel, DoD popover, completion timestamps, next-up
+  preview, remaining-effort estimate, archive scrubber.
+
+## [2.0.0] - 2026-08-17
+- Initial merge of shipwright-pm + product-forge-analyzer into the six-stage
+  relay loop (DECODE→FORGE→CHART→RELAY→GATE→SHIP), goal-class packs, armory
+  with global seed, metrics ledger, Mission Map v1, acceptance tests A1-A3.

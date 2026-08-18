@@ -241,6 +241,10 @@ files: `pickup` detects and migrates them in place, preserving task history,
 and renders their first map. The `release-plan replan` third-party license
 gate is removed — replan is first-party.
 
+**D13 note:** the local standalone product-forge-analyzer copies are
+deprecated to redirects; any claude.ai-side copy of that skill is a manual
+owner action in web Settings → Capabilities — the plugin cannot reach it.
+
 ## Deferred to v1.1 (tracked, deliberately not built)
 
 - **Parallel relay lanes** — only for tasks with provably disjoint file

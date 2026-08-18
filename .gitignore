@@ -1,1 +1,4 @@
 .DS_Store
+.map-last-opened
+**/.shipwright/.map-last-opened
+node_modules/
