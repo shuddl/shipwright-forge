@@ -39,7 +39,10 @@ until every check passes.
    gates REQUIRE ≥1 command or external item — absence = FAIL.
 6. **Generate the gate report** from
    `${CLAUDE_PLUGIN_ROOT}/templates/gate-report.md`, save to
-   `.shipwright/gates/<phase>-<date>.md`.
+   `.shipwright/gates/<phase>-<date>.md`, and append one Relay Log line
+   pointing at the harness transcript verify.sh wrote
+   (`.shipwright/gates/harness-<date>.log` — verbatim commands, tags,
+   stderr tails).
 7. **Append the verdict to metrics.json** (every verdict, pass or fail):
    `node ${CLAUDE_PLUGIN_ROOT}/scripts/metrics.mjs append '{"type":"gate","gate":"<phase>","verdict":"PASS|FAIL","criteriaPass":<n>,"criteriaTotal":<n>,"rework":<n>}'`
 8. **Write the Metrics Snapshot** into state.md from `metrics.mjs rollup`,

@@ -44,6 +44,13 @@ fi
 PASS=0; FAIL=0
 N_COMMAND=0; N_EXTERNAL=0; N_SELF=0
 
+# Phase D transparency: every harness execution is transcribed verbatim —
+# command, source phase, provenance tag, and stderr tail on failure — to a
+# dated log the gate report points at. Visibility, not restriction.
+mkdir -p .shipwright/gates
+TRANSCRIPT=".shipwright/gates/harness-$(date +%Y-%m-%d).log"
+echo "── harness run $(date -u +%Y-%m-%dT%H:%M:%SZ) · phase: $PHASE ──" >> "$TRANSCRIPT"
+
 while IFS= read -r line; do
   TAG=$(echo "$line" | sed -E 's/^\[([a-z-]+)\].*/\1/')
   NAME=$(echo "$line" | sed -E 's/^\[[a-z-]+\][[:space:]]*([^:]*[^ :])[[:space:]]*::.*/\1/')
@@ -90,10 +97,13 @@ while IFS= read -r line; do
 
   if [ "$OK" -eq 1 ]; then
     PASS=$((PASS+1)); echo "PASS [$TAG] $NAME :: $SPEC"
+    echo "PASS [$TAG] $NAME :: $SPEC" >> "$TRANSCRIPT"
   else
     FAIL=$((FAIL+1)); echo "FAIL [$TAG] $NAME :: $SPEC — $DETAIL"
+    { echo "FAIL [$TAG] $NAME :: $SPEC"; echo "  stderr/detail: $DETAIL"; } >> "$TRANSCRIPT"
   fi
 done <<< "$HARNESS"
+echo "(transcript → $TRANSCRIPT)"
 
 TOTAL=$((PASS+FAIL))
 echo "---"
