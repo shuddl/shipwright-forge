@@ -38,6 +38,15 @@ pointer. **Any ❌ blocks ship** — create the fix task, hand back to relay,
 and stop. No exceptions; the contract written at S0 is the contract checked
 at S5.
 
+**Product smoke (paperwork cannot ship as product)**: if no DoD line
+verified the working deliverable itself (ran it, served it, opened it),
+do NOT declare the mission complete — mark it `needs-human` with: "this
+mission's finish line covered documentation only; the deliverable has no
+verified line — confirm that was the intent or re-decode the goal."
+**Scope honesty**: the completion banner must name what this mission did
+NOT cover — any Release Plan rows or roadmap milestones still unbuilt —
+so "mission complete" is never read as "product complete."
+
 ## If ALL pass
 
 1. **Changelog**: generate a release section in `CHANGELOG.md` (or the

@@ -49,19 +49,24 @@ user has not committed to executing, route out to visual-execution-planner
    Deadline-boxed missions (the Decode Contract states a timeline): add
    `- **Target**: YYYY-MM-DD` to each phase, back-planned from the deadline —
    the map then shows targets, OVERDUE flags, and actual-vs-target deltas.
-3. **Decompose ALL work into tasks**: unique sequential `T-XXX` · one-line
+3. **Deliverable-first criteria**: every phase after the first needs ≥1 exit
+   criterion that checks the deliverable itself (it runs, serves, opens, or
+   is usable), not a document about it. If a phase's tasks are all
+   inventories/reviews/reports, name that plainly in the phase's Plain line
+   ("this step produces paperwork, not product") so the owner sees it.
+4. **Decompose ALL work into tasks**: unique sequential `T-XXX` · one-line
    title · status `todo` · owner agent (pathfinder/forgemaster/builder/
    operator/sentinel) · `Depends On` (must be a DAG) · size **S (<10min) or
    M (10–30min) only — NO L tasks; split them** · acceptance criteria that
    name **what to check and how** (`what :: command | file | URL | evidence
    artifact`). "Looks good" is invalid.
-4. The capability map's dependency data seeds the task DAG directly — no
+5. The capability map's dependency data seeds the task DAG directly — no
    manual translation. Leverage items from the Decode Contract are sequenced
    first where the DAG allows.
-5. Decomposition standards by work type: `references/decomposition.md`.
-6. Update the **mermaid mirror** under § Phases & Gates (phase spine + gate
+6. Decomposition standards by work type: `references/decomposition.md`.
+7. Update the **mermaid mirror** under § Phases & Gates (phase spine + gate
    states) — the terminal/PR-viewable fallback of the map.
-7. Identify and note the critical path. Then update state.md and render:
+8. Identify and note the critical path. Then update state.md and render:
    `node ${CLAUDE_PLUGIN_ROOT}/scripts/render-map.mjs`
 
 ## `chart replan` (absorbs release-plan, license gate removed)

@@ -71,6 +71,11 @@ class-specific logic.
    Also write `- **Plain Goal**:` in Meta — one sentence the owner would use
    to say what they are getting. "Looks good" or unmeasurable wording =
    rewrite until falsifiable.
+   **The product test**: unless the goal is explicitly documentation, ≥1 DoD
+   line MUST verify the working deliverable itself — a command that runs it,
+   a URL that serves it, an artifact the owner uses. Inventories, reviews,
+   plans, and reports about the work are paperwork, not the work; a DoD made
+   only of paperwork lines is invalid — rewrite it around the product.
 3. Log the event (this is the DoD-compliance compute path):
    `node ${CLAUDE_PLUGIN_ROOT}/scripts/metrics.mjs append '{"type":"decode","dodItems":<n>}'`
    and on a fresh mission also `append '{"type":"mission-start"}'`.
