@@ -1,5 +1,21 @@
 # Changelog — shipwright-forge
 
+## [2.5.2] - 2026-08-18
+- Stop-guard root-cause fix for missions halting mid-run: status greps are
+  now scoped to their own state.md sections. The template's mvp Release Plan
+  row (legitimately `in-progress` for the whole mission) was tripping the
+  unscoped task guard on every stop, forcing one bounce, then the
+  `stop_hook_active` loop guard swallowed the second stop silently — no
+  pause block, no relay-stop telemetry, all mission long.
+- Loop-guard stops now always print the pause block and log a
+  `stopped-mid-build` metric; a silent stop is impossible by construction.
+- HOLD is only reported as the stop reason when no selectable work remains
+  (matches relay D16); with todos still queued the halt reports as a turn
+  boundary and logs `stopped-with-todos`.
+- Regression coverage: 3 kept tests + audit checks 9–10 (both directions:
+  release row never blocks, real in-progress task still blocks, loop-guard
+  stop never silent).
+
 ## [2.5.0] - 2026-08-18
 - Failure paths fired for real: kept test suite (13 tests) proving gate
   failure math (first-pass < 100%, rework > 0%), 3-strike escalation text,

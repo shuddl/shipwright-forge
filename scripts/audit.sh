@@ -57,6 +57,23 @@ grep -q "on-state-write.sh" hooks/hooks.json && ok "state-write render hook regi
 # 8 — kept tests all green
 node --test tests/engine.test.mjs >/dev/null 2>&1 && ok "tests: all green" || bad "tests" "node --test tests/engine.test.mjs"
 
+# 9 — stop-guard scoping, both directions: a release-plan in-progress row
+#     alone never blocks; a real in-progress task still does
+T=$(mktemp -d) && cp -R fixtures/fresh/. "$T/"
+printf '\n## Release Plan\n| Release | Outcome | Phases | Status | Shipped |\n|---------|---------|--------|--------|---------|\n| mvp | everything | P1 | in-progress | ❌ |\n' >> "$T/.shipwright/state.md"
+R9A=$(cd "$T" && echo '{"stop_hook_active":false}' | CLAUDE_PLUGIN_ROOT="$OLDPWD" bash "$OLDPWD/scripts/stop-guard.sh" 2>/dev/null)
+rm -rf "$T"
+T=$(mktemp -d) && cp -R fixtures/midflight/. "$T/"
+R9B=$(cd "$T" && echo '{"stop_hook_active":false}' | CLAUDE_PLUGIN_ROOT="$OLDPWD" bash "$OLDPWD/scripts/stop-guard.sh" 2>/dev/null)
+if echo "$R9A" | grep -q '"decision"'; then bad "stop-guard-scope" "release row tripped the task guard"
+elif ! echo "$R9B" | grep -q '"decision": "block"'; then bad "stop-guard-scope" "real in-progress task no longer blocks"
+else ok "stop-guard-scope: release row ignored, real task still blocks"; fi
+
+# 10 — loop-guard stop is never silent (stop_hook_active=true still reports)
+R10=$(cd "$T" && echo '{"stop_hook_active":true}' | CLAUDE_PLUGIN_ROOT="$OLDPWD" bash "$OLDPWD/scripts/stop-guard.sh" 2>/dev/null)
+rm -rf "$T"
+echo "$R10" | grep -q 'MISSION PAUSED' && ok "stop-guard-loop-guard: pause block printed" || bad "stop-guard-loop-guard" "silent stop"
+
 echo "---"
 echo "AUDIT: $PASS passed · $FAIL failed"
 [ "$FAIL" -eq 0 ] && exit 0 || exit 1

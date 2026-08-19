@@ -93,6 +93,33 @@ test("stop-guard: turn boundary with queued jobs prints the resume command", () 
   assert.match(out, /relay resumes the build/);
 });
 
+// ── Stop-guard scoping: release/phase rows never trip the task guard ──
+// (v2.5.2 root cause: the template's mvp release row is in-progress for the
+// whole mission; an unscoped grep blocked every stop, then the loop guard
+// swallowed the second stop silently.)
+test("stop-guard: a release-plan in-progress row alone does not block", () => {
+  const dir = tempCopy("fresh");
+  const st = join(dir, ".shipwright", "state.md");
+  writeFileSync(st, readFileSync(st, "utf8") +
+    "\n## Release Plan\n| Release | Outcome | Phases | Status | Shipped |\n|---------|---------|--------|--------|---------|\n| mvp | everything | P1 | in-progress | ❌ |\n");
+  const out = execSync(`cd "${dir}" && echo '{"stop_hook_active":false}' | CLAUDE_PLUGIN_ROOT="${ROOT}" bash "${join(ROOT, "scripts", "stop-guard.sh")}"`, { encoding: "utf8" });
+  assert.doesNotMatch(out, /"decision"/, "release row must not be counted as a mid-build task");
+  assert.match(out, /MISSION PAUSED/);
+});
+
+test("stop-guard: a real in-progress task still blocks the first stop", () => {
+  const dir = tempCopy("midflight");
+  const out = execSync(`cd "${dir}" && echo '{"stop_hook_active":false}' | CLAUDE_PLUGIN_ROOT="${ROOT}" bash "${join(ROOT, "scripts", "stop-guard.sh")}"`, { encoding: "utf8" });
+  assert.match(out, /"decision": "block"/);
+});
+
+test("stop-guard: the loop-guard stop is never silent", () => {
+  const dir = tempCopy("midflight");
+  const out = execSync(`cd "${dir}" && echo '{"stop_hook_active":true}' | CLAUDE_PLUGIN_ROOT="${ROOT}" bash "${join(ROOT, "scripts", "stop-guard.sh")}"`, { encoding: "utf8" });
+  assert.match(out, /MISSION PAUSED/, "stop_hook_active must still print the pause block");
+  assert.match(out, /mid-build after a forced continuation/);
+});
+
 // ── verify.sh fails loudly on a failing harness ──
 test("verify.sh exits non-zero and prints FAIL when a check fails", () => {
   const dir = tempCopy("deadlock");
