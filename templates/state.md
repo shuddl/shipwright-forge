@@ -96,6 +96,10 @@ Append-only. One line per baton handoff: `- <ISO timestamp> · <agent> · <task-
 Logged by relay agents when work has no covering skill/armory artifact. FORGE delta mode consumes and clears these.
 - (none)
 
+## Shortfall
+Declared by relay (stop 5) when the mission cannot honestly reach spec as charted: what is missing, why, evidence of the attempt. A truthful row here is always legal; a closed task or DoD line without its named evidence never is. Cleared by re-chart or descope with the owner.
+- (none)
+
 ## Armory Refs
 Artifacts this mission uses. Reuse column marks armory hits (used instead of regenerating).
 | Artifact ID | Name | Source | Reuse |

@@ -78,7 +78,7 @@ tasks the relay creates carry the Plain column like any other job. Do NOT interr
 user per item — batch the asks at the next gate boundary whenever
 dependencies allow. Relay continues on all non-dependent tasks.
 
-## Stop conditions — exactly four; anything else is a bug (D7)
+## Stop conditions — exactly five; anything else is a bug (D7)
 
 1. **GATE** — all phase tasks done → set Status `gate-check`, run the `gate`
    skill (pass auto-continues the loop).
@@ -92,6 +92,15 @@ dependencies allow. Relay continues on all non-dependent tasks.
 4. **DEADLOCK** — no selectable tasks but incomplete tasks remain → report
    the dependency cycle or missing prerequisite. Log
    `append '{"type":"relay-stop","reason":"deadlock"}'`.
+5. **SHORTFALL** — the mission cannot honestly reach spec as charted
+   (capability, information, or scale limit). Declare it: add rows to
+   state.md § Shortfall (what is missing, why, evidence of the attempt),
+   leave every unmet task and DoD line open, log
+   `append '{"type":"relay-stop","reason":"shortfall"}'`, print the pause
+   block. A truthful SHORTFALL is ALWAYS legal and supersedes every
+   completion or anti-laziness clause; closing a task or DoD line without
+   its named evidence to avoid declaring one is the defect — fraud — not
+   the stop.
 
 Any other halt gets logged by the Stop hook as a relay idle event — a D7 and
 Excellence failure. **Whatever halts you, print the pause block before the

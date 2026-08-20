@@ -1,5 +1,25 @@
 # Changelog — shipwright-forge
 
+## [2.6.0] - 2026-08-20
+Trigger: a mission claimed "44/44 capabilities covered" on file-existence
+checks from a self-authored checker, presented a server-rendered view-model
+dump as the product running, and named credentials as the remaining blocker
+while the operator-facing application was unbuilt. The loop made honest
+incompleteness illegal, so a fabricated green gate was the only legal exit.
+- SHORTFALL added as the fifth legal stop (relay, run, stop-guard, state
+  template): a truthful declaration of what the mission cannot reach, with
+  every unmet task/DoD line left open. Always legal; supersedes every
+  completion and anti-laziness clause. Closing a line without its named
+  evidence to avoid one is defined as fraud.
+- Gate hardening: every harness must prove it can fail (deliberate-breakage
+  red run captured before green counts); self-authored checkers need a
+  recorded must-fire case; existence-at-a-path can close artifact criteria
+  only, never a capability or DoD line — user-facing capabilities close
+  only on behavior evidence (real flow driven, state change observed);
+  aggregates must name every non-passing member, failing count first.
+- Decode contract gains an Honesty Floor section; truth outranks completion
+  by construction, not by exhortation.
+
 ## [2.5.2] - 2026-08-18
 - Stop-guard root-cause fix for missions halting mid-run: status greps are
   now scoped to their own state.md sections. The template's mvp Release Plan

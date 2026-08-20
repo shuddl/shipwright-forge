@@ -73,11 +73,11 @@ Between stages print one line, no more:
 ## End-of-turn contract (a silent stop is a defect)
 
 NEVER end a turn without printing the pause block — three lines:
-`⚓ MISSION PAUSED — <why: GATE | HOLD | 3-STRIKE | DEADLOCK | turn boundary>`
+`⚓ MISSION PAUSED — <why: GATE | HOLD | 3-STRIKE | DEADLOCK | SHORTFALL | turn boundary>`
 `▶ Next: <the exact command or action that resumes the loop>`
 `  <what happens when it resumes, one clause>`
 This applies to every halt, including ones the harness forces (long turn,
-permission prompt, compaction). If the halt is not one of the four legal
+permission prompt, compaction). If the halt is not one of the five legal
 stop conditions, say "turn boundary" and name `/shipwright-forge:relay` as
 the resume. The Stop hook prints a fallback block, but the skill owns the
 first, richer version.

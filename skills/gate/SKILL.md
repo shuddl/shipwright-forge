@@ -33,19 +33,31 @@ until every check passes.
    tests/lint/build/types + the design audit, exactly as before; other
    classes run their pack's evidence checks. **A phase with an undefined
    harness is an automatic FAIL** (missing verification tooling).
-5. **Evidence provenance (D14)**: tag every criterion `command` /
+5. **Prove the harness can fail (both directions)**: before any green run
+   counts, deliberately break ONE covered behavior (or feed one
+   designed-negative fixture), run the harness, capture the red run in the
+   transcript, restore, re-run green. A harness that cannot go red is not a
+   harness → automatic FAIL. A self-authored checker's output counts as
+   `command` evidence only after its own recorded must-fire case.
+6. **Evidence provenance (D14)**: tag every criterion `command` /
    `external` / `self-authored` and print the mix. 100% self-authored →
    print the `⚠ THEATER RISK` banner. Business-pack validation and launch
    gates REQUIRE ≥1 command or external item — absence = FAIL.
-6. **Generate the gate report** from
+   **Existence is not delivery**: a check asserting a file, module, or test
+   exists at a path may close an artifact criterion only, NEVER a
+   capability or DoD line. A user-facing capability closes only on behavior
+   evidence — the real flow driven end to end (UI interaction plus observed
+   post-action state change, or endpoint 2xx/3xx plus persisted effect). A
+   rendered dump of internal state is not the product running.
+7. **Generate the gate report** from
    `${CLAUDE_PLUGIN_ROOT}/templates/gate-report.md`, save to
    `.shipwright/gates/<phase>-<date>.md`, and append one Relay Log line
    pointing at the harness transcript verify.sh wrote
    (`.shipwright/gates/harness-<date>.log` — verbatim commands, tags,
    stderr tails).
-7. **Append the verdict to metrics.json** (every verdict, pass or fail):
+8. **Append the verdict to metrics.json** (every verdict, pass or fail):
    `node ${CLAUDE_PLUGIN_ROOT}/scripts/metrics.mjs append '{"type":"gate","gate":"<phase>","verdict":"PASS|FAIL","criteriaPass":<n>,"criteriaTotal":<n>,"rework":<n>}'`
-8. **Write the Metrics Snapshot** into state.md from `metrics.mjs rollup`,
+9. **Write the Metrics Snapshot** into state.md from `metrics.mjs rollup`,
    update the phase block + mermaid mirror, and render the map:
    `node ${CLAUDE_PLUGIN_ROOT}/scripts/render-map.mjs`
 
@@ -82,3 +94,7 @@ until every check passes.
 - NO partial passes. Every criterion must be met. 9/10 = FAIL.
 - Never mark a criterion met without running its named verification.
 - Report factually: "this fails because X", never "this might need work".
+- Never report an aggregate ("n/m covered") without naming every
+  non-passing member; the failing count prints before the passing count.
+- A gate that cannot honestly pass does not get argued past — declare a
+  SHORTFALL (see relay stop 5) instead. Truth outranks completion.

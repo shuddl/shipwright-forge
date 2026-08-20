@@ -113,6 +113,17 @@ test("stop-guard: a real in-progress task still blocks the first stop", () => {
   assert.match(out, /"decision": "block"/);
 });
 
+test("stop-guard: a declared shortfall is a legal, named stop", () => {
+  const dir = tempCopy("fresh");
+  const st = join(dir, ".shipwright", "state.md");
+  writeFileSync(st, readFileSync(st, "utf8").replaceAll("| todo |", "| done |") +
+    "\n## Shortfall\n- UI capability X: needs an interactive browser flow not yet built — attempted via view-model only, evidence in .shipwright/gates/\n");
+  const out = execSync(`cd "${dir}" && echo '{"stop_hook_active":false}' | CLAUDE_PLUGIN_ROOT="${ROOT}" bash "${join(ROOT, "scripts", "stop-guard.sh")}"`, { encoding: "utf8" });
+  assert.doesNotMatch(out, /"decision"/, "an honest shortfall must never be blocked");
+  assert.match(out, /SHORTFALL/);
+  assert.match(out, /nothing was falsely closed/);
+});
+
 test("stop-guard: the loop-guard stop is never silent", () => {
   const dir = tempCopy("midflight");
   const out = execSync(`cd "${dir}" && echo '{"stop_hook_active":true}' | CLAUDE_PLUGIN_ROOT="${ROOT}" bash "${join(ROOT, "scripts", "stop-guard.sh")}"`, { encoding: "utf8" });

@@ -16,6 +16,12 @@ The delivered world as observable, measurable facts (present tense, full
 completion, production grade — includes the class completeness sweep):
 - $FACT — verify: $METHOD — plain: $OWNER_SENTENCE
 
+### Honesty Floor
+Full completion is the goal; truth outranks it. A declared SHORTFALL
+(state.md § Shortfall) is always a legal outcome and supersedes every
+completion clause in this contract. Closing any DoD line without its named
+verification passing on behavior-level evidence is the only violation.
+
 ### Beyond the Ask
 Higher value the frameworks expose; each strikeable at approval by number.
 - [BEYOND] B-1: $MEASURABLE_VALUE_ITEM — verify: $METHOD — plain: $OWNER_SENTENCE
