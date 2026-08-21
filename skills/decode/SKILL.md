@@ -49,8 +49,8 @@ engine charts committed execution state only.
    form: the version best positioned for alignment and success, serving the
    need the ask implies, all gaps filled. Apply the recognized frameworks of
    the goal's domain BY NAME (product discovery: e.g. Blue Ocean four
-   actions, JTBD, demand-evidence triangulation; pick what the domain
-   actually uses) and record each framework and what it changed. Every vague
+   actions, jobs-to-be-done, demand-evidence triangulation; pick what the
+   domain actually uses) and record each framework and what it changed. Every vague
    qualifier in the ask ("unobvious", "identified demand", "best-in-class")
    MUST land as a quantified hard gate in the DoD — a number, a named check,
    a falsifiable predicate — recorded in the contract's Goal Transform
