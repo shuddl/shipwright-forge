@@ -1,5 +1,15 @@
 # Changelog — shipwright-forge
 
+## [2.8.0] - 2026-08-21
+- E2E rig seeded at chart time for UI-bearing software missions (gap 2, the
+  RBOS gap class): `templates/e2e-scaffold/` (Playwright config, smoke spec,
+  mandatory flow-spec pattern — real interaction, visible result, reload +
+  re-assert persistence) is copied into the repo before any UI task exists.
+  First-phase task proves the rig both directions at birth (smoke green plus
+  one captured red run). `[command] e2e :: run npx playwright test` required
+  in every UI phase's gate block; a UI capability without a passing flow
+  spec cannot close. Kept test locks the scaffold's load-bearing markers.
+
 ## [2.7.0] - 2026-08-21
 - Decode step 4 is now RECONSTRUCT & TRANSFORM: the ask is rewritten into
   its strongest form with domain frameworks applied BY NAME, and every

@@ -22,9 +22,9 @@ CLI/library missions with no UI: chart may drop `design-system`/`mvp-ui` for
 ## Gate Templates (numeric exit criteria)
 - discovery: "PRD file exists with ≥ 3 user stories, each with acceptance criteria" — evidence: self-authored + command (file check)
 - design-system: "tokens file exists; ≥ 5 core components implemented with tests; design audit 0 violations" — evidence: command
-- mvp-ui: "all planned screens render; component test pass rate 100%" — evidence: command
+- mvp-ui: "all planned screens render; component test pass rate 100%; every UI capability's e2e flow spec passes against the running app (no mocked backend)" — evidence: command
 - server-api: "all endpoints respond; integration tests 100% pass; type-check clean" — evidence: command
-- validation: "full harness green: tests + lint + build + types + design audit all pass" — evidence: command
+- validation: "full harness green: tests + lint + build + types + design audit + e2e suite all pass" — evidence: command
 
 ## Verification Harness (gate)
 Detected at chart time from project config (package.json, pyproject.toml, go.mod, Cargo.toml):
@@ -33,8 +33,17 @@ Detected at chart time from project config (package.json, pyproject.toml, go.mod
 - [command] build :: run $BUILD_COMMAND
 - [command] types :: run $TYPECHECK_COMMAND (if applicable)
 - [command] design-audit :: run design-token scan on UI files (UI phases only)
+- [command] e2e :: run npx playwright test (REQUIRED for every UI phase)
 
 Missing tooling = tasks to establish it in discovery; an undefined harness at gate time = automatic FAIL.
+
+## E2E Scaffold (chart seeds it — the RBOS gap class, closed)
+UI-bearing missions get `${CLAUDE_PLUGIN_ROOT}/templates/e2e-scaffold/`
+copied in at chart time: Playwright config, a smoke spec, and a
+flow-spec template whose pattern is mandatory per UI capability — real
+interaction, visible result, then reload and re-assert (persistence). The
+rig is proven both directions at birth (smoke green, then one captured red
+run). A UI capability without a passing flow spec cannot close.
 
 ## Notes
 - Task decomposition standards: UI components (types → shell → styling → props/state → handlers → unit test); API routes (route → validation → logic → query → errors → response → integration test); data models (schema → migrations → seed → validation → relationships); integration (client/hooks → state → error states → loading states → E2E test).

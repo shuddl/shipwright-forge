@@ -131,6 +131,22 @@ test("stop-guard: the loop-guard stop is never silent", () => {
   assert.match(out, /mid-build after a forced continuation/);
 });
 
+// ── E2E scaffold ships complete with its load-bearing markers ──
+test("e2e scaffold: config, smoke, flow template present with required patterns", () => {
+  const scaffold = join(ROOT, "templates", "e2e-scaffold");
+  const config = readFileSync(join(scaffold, "playwright.config.ts"), "utf8");
+  assert.match(config, /E2E_BASE_URL/);
+  const smoke = readFileSync(join(scaffold, "e2e", "smoke.spec.ts"), "utf8");
+  assert.match(smoke, /toBeLessThan\(400\)/, "smoke must assert a real 2xx/3xx response");
+  const flow = readFileSync(join(scaffold, "e2e", "flow.spec.template.ts"), "utf8");
+  assert.match(flow, /page\.reload\(\)/, "flow template must prove persistence via reload");
+  assert.match(flow, /red before its green counts/, "flow template must carry the red-run rule");
+  const chart = readFileSync(join(ROOT, "skills", "chart", "SKILL.md"), "utf8");
+  assert.match(chart, /e2e-scaffold/, "chart must seed the scaffold");
+  const pack = readFileSync(join(ROOT, "templates", "goal-classes", "software.md"), "utf8");
+  assert.match(pack, /npx playwright test \(REQUIRED for every UI phase\)/);
+});
+
 // ── verify.sh fails loudly on a failing harness ──
 test("verify.sh exits non-zero and prints FAIL when a check fails", () => {
   const dir = tempCopy("deadlock");

@@ -27,6 +27,18 @@ user has not committed to executing, route out to visual-execution-planner
    - Other classes: take the harness patterns from each active class pack
      (`${CLAUDE_PLUGIN_ROOT}/templates/goal-classes/<class>.md`) and bind
      their `$VARS` to real mission paths/URLs/counts.
+   - **UI-bearing `software` missions** (any Frontend/UI capability in the
+     map): seed the e2e rig NOW, never later — copy
+     `${CLAUDE_PLUGIN_ROOT}/templates/e2e-scaffold/` into the repo
+     (playwright.config.ts, e2e/smoke.spec.ts, e2e/flow.spec.template.ts,
+     its README; never overwrite existing files). Create a first-phase task
+     to install Playwright, run the smoke spec green against the running
+     app, AND show it red once (break the root route, capture, restore) —
+     the rig is proven both directions at birth. Put
+     `[command] e2e :: run npx playwright test` in every UI phase's gate
+     block. Every UI task's acceptance criteria name its flow spec; the
+     capability closes only when that spec passes (gate behavior-evidence
+     rule).
 3. **Release Plan**: `mvp` = the Minimum Complete Outcome — the smallest
    result that delivers the mission's core value end-to-end (field name stays
    `mvp` for compatibility). R2+ each add ONE coherent capability. Write the
