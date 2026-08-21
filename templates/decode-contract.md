@@ -11,6 +11,13 @@
 ### Real Goal
 $WHAT_IS_ACTUALLY_NEEDED_NOT_WHAT_WAS_LITERALLY_SAID — one sentence, stated first.
 
+### Goal Transform
+The ask rewritten into its strongest form — frameworks applied by name,
+every vague qualifier converted to a quantified hard gate. No row = no print.
+| Vague term in the ask | Hard gate (DoD ref) | Framework applied |
+|-----------------------|---------------------|-------------------|
+| $TERM | $QUANTIFIED_GATE (D-$N) | $FRAMEWORK_AND_WHAT_IT_CHANGED |
+
 ### The End State
 The delivered world as observable, measurable facts (present tense, full
 completion, production grade — includes the class completeness sweep):

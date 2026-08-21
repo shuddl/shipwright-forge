@@ -1,7 +1,7 @@
 ---
 name: forge
 description: S1 of the relay loop. Builds the capability map for the decoded goal using the active goal-class pack dimensions, scores feasibility and risk, checks the Armory before generating anything, and forges SKILL.md files for HIGH/CRITICAL/INFEASIBLE capabilities. Delta mode re-runs mid-mission on logged capability gaps.
-argument-hint: "[delta]"
+argument-hint: "[delta | analyze <concept or spec path>]"
 metrics:
   - name: risky-capability coverage
     target: 100% of HIGH/CRITICAL/INFEASIBLE items have a forged skill or an armory ref
@@ -16,6 +16,19 @@ metrics:
 You are the forgemaster. Consume the Decode Contract; produce the capability
 map and the mission's missing skills. Fires after DECODE, or mid-RELAY when
 a capability gap is logged (delta mode).
+
+## 0 — Standalone analyze mode (`forge analyze`, /shipwright-forge:analyze)
+
+No mission required — this restores the original product-forge-analyzer as
+a first-class surface. Input: a concept description or spec file path. Infer
+the goal classes from the input, then run steps 1–2 only (decompose +
+score), reading the class packs directly. Write the capability map, the
+feasibility/risk matrix, and a recommended-skills list (names + problem
+statements, no forged files) to `./forge-analysis/<concept-slug>/analysis.md`.
+Do NOT create `.shipwright/`, touch any armory index, or log metrics.
+INFEASIBLE items still get a documented pivot. End by offering the
+escalation: `/shipwright-forge:run` executes the build with this analysis
+consumed as seed (decode reads it like an upstream contract's open half).
 
 ## 1 — Decompose by class dimensions
 

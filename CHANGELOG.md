@@ -1,5 +1,18 @@
 # Changelog — shipwright-forge
 
+## [2.7.0] - 2026-08-21
+- Decode step 4 is now RECONSTRUCT & TRANSFORM: the ask is rewritten into
+  its strongest form with domain frameworks applied BY NAME, and every
+  vague qualifier ("unobvious", "identified demand") must land as a
+  quantified hard gate in the DoD via the contract's new Goal Transform
+  table (vague term → hard gate → framework). A qualifier without a hard
+  gate blocks the contract from printing.
+- `/shipwright-forge:analyze` — the original product-forge-analyzer as a
+  standalone command: capability decomposition + feasibility/risk matrix +
+  recommended skills for any concept or spec, written to ./forge-analysis/,
+  no mission state, no armory writes, no metrics; escalates into `run` with
+  the analysis consumed as seed.
+
 ## [2.6.0] - 2026-08-20
 Trigger: a mission claimed "44/44 capabilities covered" on file-existence
 checks from a self-authored checker, presented a server-rendered view-model
