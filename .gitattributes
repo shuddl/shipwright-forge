@@ -1,0 +1,6 @@
+# sources/ holds read-only reference copies of the merged parent plugins
+# (shipwright-pm, product-forge-analyzer). They ship in the repo for history
+# but must never ship in an archive: an installable zip must contain exactly
+# one plugin.json, and shipwright-pm's reference copy carries a second one.
+sources/ export-ignore
+.DS_Store export-ignore

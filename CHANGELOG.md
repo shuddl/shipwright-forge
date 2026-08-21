@@ -1,5 +1,10 @@
 # Changelog — shipwright-forge
 
+## [2.8.1] - 2026-08-21
+- .gitattributes: `sources/ export-ignore` — archives (git archive zips) no
+  longer carry the shipwright-pm reference copy's second plugin.json, which
+  broke installers requiring exactly one manifest per zip.
+
 ## [2.8.0] - 2026-08-21
 - E2E rig seeded at chart time for UI-bearing software missions (gap 2, the
   RBOS gap class): `templates/e2e-scaffold/` (Playwright config, smoke spec,
